@@ -1,0 +1,18 @@
+/* typing in context (drills/text.js) */
+.drill.text { justify-content: flex-start; padding-top: 1.5rem; gap: .75rem; }
+.drill.text .text-stage { width: 100%; display: flex; flex-direction: column; align-items: center; gap: .45rem; min-height: 13rem; }
+.drill.text .text-kind { color: var(--dim); font-size: .9rem; min-height: 1.3rem; font-family: var(--mono); }
+.drill.text .text-line { font-family: var(--mono); font-size: 1.6rem; line-height: 1.5; white-space: pre; min-height: 2.6rem; color: var(--text); max-width: 100%; padding-top: .7em; }
+.drill.text .text-line .title { font-family: var(--sans); font-size: 2rem; font-weight: 600; }
+.drill.text .ch { position: relative; display: inline-block; padding: 0 .02em; border-radius: 3px; color: var(--text); }
+.drill.text .ch.done { color: #4d5a73; }
+.drill.text .ch.cur { background: #2a3a5c; color: #fff; box-shadow: inset 0 -3px 0 var(--mod); }
+.drill.text .ch.ret { color: var(--dim); padding-left: .2em; }
+.drill.text .ch.ret.cur { color: #fff; }
+.drill.text .ch.err { box-shadow: inset 0 -3px 0 var(--bad); }
+.drill.text .ch .got { position: absolute; left: 50%; top: -1.05em; transform: translateX(-50%); font-size: .7em; line-height: 1; color: var(--bad); white-space: nowrap; pointer-events: none; }
+.drill.text .text-next { font-family: var(--mono); font-size: 1.15rem; color: #56627a; white-space: pre; min-height: 1.7rem; max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+.drill.text.waiting .text-next, .drill.text.waiting .text-note { font-family: var(--sans); white-space: normal; text-align: center; max-width: 46rem; color: var(--dim); font-size: 1rem; }
+.drill.text .text-note { min-height: 1.5rem; font-size: .95rem; color: var(--dim); text-align: center; max-width: 50rem; }
+.drill.text .text-note.bad { color: var(--bad); }
+.drill.text .board-wrap { width: min(100%, 860px); }

@@ -1,0 +1,20 @@
+/* Home-row-mods lab (src/drills/mods.js) */
+.drill.mods .stage { min-height: 15rem; width: 100%; }
+.drill.mods .part { color: var(--dim); font-size: .95rem; letter-spacing: .02em; }
+.drill.mods .line { font-family: var(--mono); font-size: 2rem; line-height: 1.35; min-height: 3.2rem; max-width: 100%; white-space: pre-wrap; overflow-wrap: anywhere; }
+.drill.mods .line .title { font-family: var(--sans); font-size: 2rem; font-weight: 600; }
+.drill.mods .line .done { color: var(--dim); }
+.drill.mods .line .cur { color: var(--text); background: #24314a; border-bottom: 3px solid var(--mod); border-radius: 2px; }
+.drill.mods .line .cur.bad { border-bottom-color: var(--bad); color: var(--bad); }
+.drill.mods .line .rest { color: var(--text); }
+
+/* Part 2: one chip per step */
+.drill.mods .steps { display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem; }
+.drill.mods .step { border: 1px solid var(--stroke); border-radius: 8px; padding: .35rem .8rem .45rem; background: var(--panel); min-width: 6rem; text-align: center; }
+.drill.mods .step .what { font-family: var(--sans); font-size: .8rem; color: var(--dim); }
+.drill.mods .step .keys { font-size: 1.5rem; white-space: pre; }
+.drill.mods .step.chord .keys { font-family: var(--sans); font-weight: 600; color: var(--mod); }
+.drill.mods .step.now { border-color: var(--mod); box-shadow: 0 0 0 1px var(--mod); }
+.drill.mods .step.done { opacity: .45; }
+.drill.mods .step.bad { border-color: var(--bad); box-shadow: 0 0 0 1px var(--bad); }
+.drill.mods .feedback { min-height: 2.6rem; }

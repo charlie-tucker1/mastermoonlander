@@ -1,0 +1,50 @@
+/* Pointer drill (drills/mouse.js): an arena on the left, the MOUSE layer board on the right.
+   The arena's height is tied to the window so the page itself never scrolls at 1400x900. */
+.drill.mouse { flex-direction: row; align-items: stretch; justify-content: center; gap: 1.25rem; padding-top: .75rem; --mouse: #ff7da6; }
+.drill.mouse .m-main { flex: 1; display: flex; flex-direction: column; gap: .4rem; min-width: 0; }
+.drill.mouse .m-instr { font-size: 1.35rem; font-weight: 600; min-height: 1.9rem; }
+.drill.mouse .m-feedback { min-height: 1.4rem; font-size: .95rem; color: var(--dim); }
+.drill.mouse .m-feedback.good { color: var(--good); font-family: var(--mono); }
+.drill.mouse .m-feedback.bad { color: var(--bad); }
+.drill.mouse .m-arena { position: relative; height: min(600px, calc(100vh - 215px)); min-height: 360px; background: var(--panel);
+  border: 1px solid var(--stroke); border-radius: 12px; overflow: hidden; user-select: none; -webkit-user-select: none; }
+.drill.mouse .m-side { width: 440px; flex: none; display: flex; flex-direction: column; gap: .6rem; padding-top: 4.2rem; }
+.drill.mouse .m-board { width: 100%; }
+.drill.mouse .m-route { color: var(--mouse); font-size: .95rem; min-height: 1.3rem; }
+.drill.mouse .m-note { color: var(--dim); font-size: .85rem; line-height: 1.4; }
+
+.drill.mouse .m-intro { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; padding: 0 3rem; gap: .3rem; }
+.drill.mouse .m-intro p { max-width: 40rem; }
+.drill.mouse .m-intro .m-go { color: var(--warn); margin-top: .8rem; font-size: 1.05rem; }
+
+/* click targets */
+.drill.mouse .m-target { position: absolute; border-radius: 50%; background: rgba(255, 125, 166, .22); border: 2px solid var(--mouse);
+  display: flex; align-items: center; justify-content: center; color: var(--text); font-size: .8rem; font-weight: 600; }
+.drill.mouse .m-target:hover { background: rgba(255, 125, 166, .45); }
+
+/* dialog */
+.drill.mouse .m-dialog { position: absolute; width: 340px; background: #1b2436; border: 1px solid #3a4760; border-radius: 10px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .45); padding: .8rem 1rem .9rem; }
+.drill.mouse .m-dtitle { font-weight: 600; margin-bottom: .3rem; }
+.drill.mouse .m-dtext { color: var(--dim); font-size: .92rem; margin-bottom: .9rem; }
+.drill.mouse .m-dbtns { display: flex; justify-content: flex-end; gap: .5rem; }
+.drill.mouse .m-dbtn { padding: .35rem .8rem; border: 1px solid var(--stroke); border-radius: 6px; background: #24304a; font-size: .9rem; }
+.drill.mouse .m-dbtn:hover { border-color: var(--mouse); }
+
+/* scroll pane: its own overflow, and wheel at either end must not scroll the page */
+.drill.mouse .m-pane { position: absolute; width: 260px; overflow-y: auto; overscroll-behavior: contain; background: #10172a;
+  border: 1px solid #3a4760; border-radius: 8px; }
+.drill.mouse .m-list { position: relative; }
+.drill.mouse .m-row { display: flex; align-items: center; padding: 0 .8rem; border-bottom: 1px solid #1c2538; font-family: var(--mono); font-size: .88rem; color: var(--dim); }
+.drill.mouse .m-row.mark { background: rgba(255, 125, 166, .25); color: var(--text); font-weight: 600; }
+.drill.mouse .m-row.mark:hover { background: rgba(255, 125, 166, .45); }
+
+/* right-click menu */
+.drill.mouse .m-file { position: absolute; display: flex; align-items: center; gap: .5rem; padding: .5rem .8rem; border: 1px solid #3a4760;
+  border-radius: 8px; background: #1b2436; font-family: var(--mono); font-size: .9rem; white-space: nowrap; }
+.drill.mouse .m-file:hover { border-color: var(--mouse); }
+.drill.mouse .m-ficon { width: 14px; height: 17px; border: 2px solid var(--dim); border-radius: 2px; }
+.drill.mouse .m-menu { position: absolute; min-width: 150px; background: #1f2a3f; border: 1px solid #44526e; border-radius: 6px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .5); padding: .25rem 0; z-index: 2; }
+.drill.mouse .m-mitem { padding: .35rem .9rem; font-size: .9rem; }
+.drill.mouse .m-mitem:hover { background: #2f3d5c; }

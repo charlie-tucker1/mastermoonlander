@@ -1,0 +1,3917 @@
+[
+ {
+  "id": "gnome-windows",
+  "title": "GNOME: windows, workspaces, overview",
+  "app": "GNOME Shell",
+  "os": "linux",
+  "items": [
+   {
+    "action": "Activities overview / app search",
+    "keys": [
+     [
+      "Super"
+     ]
+    ],
+    "importance": "core",
+    "source": "https://help.gnome.org/gnome-help/shell-keyboard-shortcuts.html"
+   },
+   {
+    "action": "Show app grid",
+    "keys": [
+     [
+      "Super",
+      "A"
+     ]
+    ],
+    "importance": "useful",
+    "source": "https://raw.githubusercontent.com/GNOME/gnome-shell/main/data/org.gnome.shell.gschema.xml.in (HEAD 9f080c599528)"
+   },
+   {
+    "action": "Switch applications",
+    "keys": [
+     [
+      "Super",
+      "Tab"
+     ]
+    ],
+    "importance": "core",
+    "source": "https://raw.githubusercontent.com/GNOME/gsettings-desktop-schemas/master/schemas/org.gnome.desktop.wm.keybindings.gschema.xml.in (HEAD f8a2714f5a07)"
+   },
+   {
+    "action": "Switch windows of the same app",
+    "keys": [
+     [
+      "Super",
+      "`"
+     ]
+    ],
+    "importance": "useful",
+    "source": "https://raw.githubusercontent.com/GNOME/gsettings-desktop-schemas/master/schemas/org.gnome.desktop.wm.keybindings.gschema.xml.in (HEAD f8a2714f5a07)"
+   },
+   {
+    "action": "Tile window left half",
+    "keys": [
+     [
+      "Super",
+      "Left"
+     ]
+    ],
+    "importance": "core",
+    "source": "https://raw.githubusercontent.com/GNOME/mutter/main/data/org.gnome.mutter.gschema.xml.in (HEAD 41875922dabb)"
+   },
+   {
+    "action": "Tile window right half",
+    "keys": [
+     [
+      "Super",
+      "Right"
+     ]
+    ],
+    "importance": "core",
+    "source": "https://raw.githubusercontent.com/GNOME/mutter/main/data/org.gnome.mutter.gschema.xml.in (HEAD 41875922dabb)"
+   },
+   {
+    "action": "Maximize window",
+    "keys": [
+     [
+      "Super",
+      "Up"
+     ]
+    ],
+    "importance": "core",
+    "source": "https://raw.githubusercontent.com/GNOME/gsettings-desktop-schemas/master/schemas/org.gnome.desktop.wm.keybindings.gschema.xml.in (HEAD f8a2714f5a07)"
+   },
+   {
+    "action": "Unmaximize / restore",
+    "keys": [
+     [
+      "Super",
+      "Down"
+     ]
+    ],
+    "importance": "useful",
+    "source": "https://raw.githubusercontent.com/GNOME/gsettings-desktop-schemas/master/schemas/org.gnome.desktop.wm.keybindings.gschema.xml.in (HEAD f8a2714f5a07)"
+   },
+   {
+    "action": "Minimize (hide) window",
+    "keys": [
+     [
+      "Super",
+      "H"
+     ]
+    ],
+    "importance": "useful",
+    "source": "https://raw.githubusercontent.com/GNOME/gsettings-desktop-schemas/master/schemas/org.gnome.desktop.wm.keybindings.gschema.xml.in (HEAD f8a2714f5a07)"
+   },
+   {
+    "action": "Close window",
+    "keys": [
+     [
+      "Alt",
+      "F4"
+     ]
+    ],
+    "importance": "core",
+    "source": "https://raw.githubusercontent.com/GNOME/gsettings-desktop-schemas/master/schemas/org.gnome.desktop.wm.keybindings.gschema.xml.in (HEAD f8a2714f5a07)"
+   },
+   {
+    "action": "Workspace left/previous",
+    "keys": [
+     [
+      "Super",
+      "PageUp"
+     ]
+    ],
+    "importance": "core",
+    "source": "https://raw.githubusercontent.com/GNOME/gsettings-desktop-schemas/master/schemas/org.gnome.desktop.wm.keybindings.gschema.xml.in (HEAD f8a2714f5a07)"
+   },
+   {
+    "action": "Workspace right/next",
+    "keys": [
+     [
+      "Super",
+      "PageDown"
+     ]
+    ],
+    "importance": "core",
+    "source": "https://raw.githubusercontent.com/GNOME/gsettings-desktop-schemas/master/schemas/org.gnome.desktop.wm.keybindings.gschema.xml.in (HEAD f8a2714f5a07)"
+   },
+   {
+    "action": "Workspace left (alternate binding; GNOME also accepts Super+Alt+Left)",
+    "keys": [
+     [
+      "Ctrl",
+      "Alt",
+      "Left"
+     ]
+    ],
+    "importance": "useful",
+    "source": "https://raw.githubusercontent.com/GNOME/gsettings-desktop-schemas/master/schemas/org.gnome.desktop.wm.keybindings.gschema.xml.in (HEAD f8a2714f5a07)"
+   },
+   {
+    "action": "Move window to workspace right",
+    "keys": [
+     [
+      "Super",
+      "Shift",
+      "PageDown"
+     ]
+    ],
+    "importance": "useful",
+    "source": "https://raw.githubusercontent.com/GNOME/gsettings-desktop-schemas/master/schemas/org.gnome.desktop.wm.keybindings.gschema.xml.in (HEAD f8a2714f5a07)"
+   },
+   {
+    "action": "Move window to monitor left",
+    "keys": [
+     [
+      "Super",
+      "Shift",
+      "Left"
+     ]
+    ],
+    "importance": "core",
+    "source": "https://raw.githubusercontent.com/GNOME/gsettings-desktop-schemas/master/schemas/org.gnome.desktop.wm.keybindings.gschema.xml.in (HEAD f8a2714f5a07)"
+   },
+   {
+    "action": "Move window to monitor right",
+    "keys": [
+     [
+      "Super",
+      "Shift",
+      "Right"
+     ]
+    ],
+    "importance": "core",
+    "source": "https://raw.githubusercontent.com/GNOME/gsettings-desktop-schemas/master/schemas/org.gnome.desktop.wm.keybindings.gschema.xml.in (HEAD f8a2714f5a07)"
+   },
+   {
+    "action": "Open dock app 1 (1..9)",
+    "keys": [
+     [
+      "Super",
+      "1"
+     ]
+    ],
+    "importance": "core",
+    "source": "https://raw.githubusercontent.com/GNOME/gnome-shell/main/data/org.gnome.shell.gschema.xml.in (HEAD 9f080c599528)"
+   },
+   {
+    "action": "New window of dock app 1",
+    "keys": [
+     [
+      "Super",
+      "Ctrl",
+      "1"
+     ]
+    ],
+    "importance": "advanced",
+    "source": "https://raw.githubusercontent.com/GNOME/gnome-shell/main/data/org.gnome.shell.gschema.xml.in (HEAD 9f080c599528)"
+   },
+   {
+    "action": "Notification list",
+    "keys": [
+     [
+      "Super",
+      "V"
+     ]
+    ],
+    "importance": "useful",
+    "source": "https://raw.githubusercontent.com/GNOME/gnome-shell/main/data/org.gnome.shell.gschema.xml.in (HEAD 9f080c599528)"
+   },
+   {
+    "action": "Lock screen",
+    "keys": [
+     [
+      "Super",
+      "L"
+     ]
+    ],
+    "importance": "useful",
+    "source": "https://help.gnome.org/gnome-help/shell-keyboard-shortcuts.html"
+   }
+  ]
+ },
+ {
+  "id": "gnome-capture",
+  "title": "GNOME: screenshots and quick settings",
+  "app": "GNOME Shell",
+  "os": "linux",
+  "items": [
+   {
+    "action": "Screenshot UI",
+    "keys": [
+     [
+      "Print"
+     ]
+    ],
+    "importance": "core",
+    "source": "https://raw.githubusercontent.com/GNOME/gnome-shell/main/data/org.gnome.shell.gschema.xml.in (HEAD 9f080c599528)"
+   },
+   {
+    "action": "Screenshot of window",
+    "keys": [
+     [
+      "Alt",
+      "Print"
+     ]
+    ],
+    "importance": "useful",
+    "source": "https://raw.githubusercontent.com/GNOME/gnome-shell/main/data/org.gnome.shell.gschema.xml.in (HEAD 9f080c599528)"
+   },
+   {
+    "action": "Screenshot of whole screen",
+    "keys": [
+     [
+      "Shift",
+      "Print"
+     ]
+    ],
+    "importance": "useful",
+    "source": "https://raw.githubusercontent.com/GNOME/gnome-shell/main/data/org.gnome.shell.gschema.xml.in (HEAD 9f080c599528)"
+   },
+   {
+    "action": "Start/stop screencast",
+    "keys": [
+     [
+      "Ctrl",
+      "Shift",
+      "Alt",
+      "R"
+     ]
+    ],
+    "importance": "advanced",
+    "source": "https://raw.githubusercontent.com/GNOME/gnome-shell/main/data/org.gnome.shell.gschema.xml.in (HEAD 9f080c599528)"
+   },
+   {
+    "action": "Quick settings menu",
+    "keys": [
+     [
+      "Super",
+      "S"
+     ]
+    ],
+    "importance": "useful",
+    "source": "https://raw.githubusercontent.com/GNOME/gnome-shell/main/data/org.gnome.shell.gschema.xml.in (HEAD 9f080c599528)"
+   },
+   {
+    "action": "Window menu",
+    "keys": [
+     [
+      "Alt",
+      "Space"
+     ]
+    ],
+    "importance": "advanced",
+    "source": "https://raw.githubusercontent.com/GNOME/gsettings-desktop-schemas/master/schemas/org.gnome.desktop.wm.keybindings.gschema.xml.in (HEAD f8a2714f5a07)"
+   },
+   {
+    "action": "Focus top bar / panels",
+    "keys": [
+     [
+      "Ctrl",
+      "Alt",
+      "Tab"
+     ]
+    ],
+    "importance": "advanced",
+    "source": "https://raw.githubusercontent.com/GNOME/gsettings-desktop-schemas/master/schemas/org.gnome.desktop.wm.keybindings.gschema.xml.in (HEAD f8a2714f5a07)"
+   },
+   {
+    "action": "Cycle windows (no switcher)",
+    "keys": [
+     [
+      "Alt",
+      "Escape"
+     ]
+    ],
+    "importance": "advanced",
+    "source": "https://raw.githubusercontent.com/GNOME/gsettings-desktop-schemas/master/schemas/org.gnome.desktop.wm.keybindings.gschema.xml.in (HEAD f8a2714f5a07)"
+   },
+   {
+    "action": "Run command dialog",
+    "keys": [
+     [
+      "Alt",
+      "F2"
+     ]
+    ],
+    "importance": "advanced",
+    "source": "https://raw.githubusercontent.com/GNOME/gsettings-desktop-schemas/master/schemas/org.gnome.desktop.wm.keybindings.gschema.xml.in (HEAD f8a2714f5a07)"
+   }
+  ]
+ },
+ {
+  "id": "win-windows",
+  "title": "Windows 11: windows, desktops, snapping",
+  "app": "Windows shell",
+  "os": "windows",
+  "items": [
+   {
+    "action": "Start menu / search",
+    "keys": [
+     [
+      "Win"
+     ]
+    ],
+    "importance": "core",
+    "source": "https://support.microsoft.com/en-us/windows/keyboard-shortcuts-in-windows-dcc61a57-8ff0-cffe-9796-cb9706c75eec"
+   },
+   {
+    "action": "Switch windows",
+    "keys": [
+     [
+      "Alt",
+      "Tab"
+     ]
+    ],
+    "importance": "core",
+    "source": "https://support.microsoft.com/en-us/windows/keyboard-shortcuts-in-windows-dcc61a57-8ff0-cffe-9796-cb9706c75eec"
+   },
+   {
+    "action": "Task View",
+    "keys": [
+     [
+      "Win",
+      "Tab"
+     ]
+    ],
+    "importance": "core",
+    "source": "https://support.microsoft.com/en-us/windows/keyboard-shortcuts-in-windows-dcc61a57-8ff0-cffe-9796-cb9706c75eec"
+   },
+   {
+    "action": "Snap left",
+    "keys": [
+     [
+      "Win",
+      "Left"
+     ]
+    ],
+    "importance": "core",
+    "source": "https://support.microsoft.com/en-us/windows/keyboard-shortcuts-in-windows-dcc61a57-8ff0-cffe-9796-cb9706c75eec"
+   },
+   {
+    "action": "Snap right",
+    "keys": [
+     [
+      "Win",
+      "Right"
+     ]
+    ],
+    "importance": "core",
+    "source": "https://support.microsoft.com/en-us/windows/keyboard-shortcuts-in-windows-dcc61a57-8ff0-cffe-9796-cb9706c75eec"
+   },
+   {
+    "action": "Maximize",
+    "keys": [
+     [
+      "Win",
+      "Up"
+     ]
+    ],
+    "importance": "core",
+    "source": "https://support.microsoft.com/en-us/windows/keyboard-shortcuts-in-windows-dcc61a57-8ff0-cffe-9796-cb9706c75eec"
+   },
+   {
+    "action": "Minimize",
+    "keys": [
+     [
+      "Win",
+      "Down"
+     ]
+    ],
+    "importance": "useful",
+    "source": "https://support.microsoft.com/en-us/windows/keyboard-shortcuts-in-windows-dcc61a57-8ff0-cffe-9796-cb9706c75eec"
+   },
+   {
+    "action": "Snap layouts",
+    "keys": [
+     [
+      "Win",
+      "Z"
+     ]
+    ],
+    "importance": "useful",
+    "source": "https://support.microsoft.com/en-us/windows/keyboard-shortcuts-in-windows-dcc61a57-8ff0-cffe-9796-cb9706c75eec"
+   },
+   {
+    "action": "Move window to left monitor",
+    "keys": [
+     [
+      "Win",
+      "Shift",
+      "Left"
+     ]
+    ],
+    "importance": "core",
+    "source": "https://support.microsoft.com/en-us/windows/keyboard-shortcuts-in-windows-dcc61a57-8ff0-cffe-9796-cb9706c75eec"
+   },
+   {
+    "action": "Move window to right monitor",
+    "keys": [
+     [
+      "Win",
+      "Shift",
+      "Right"
+     ]
+    ],
+    "importance": "core",
+    "source": "https://support.microsoft.com/en-us/windows/keyboard-shortcuts-in-windows-dcc61a57-8ff0-cffe-9796-cb9706c75eec"
+   },
+   {
+    "action": "Next virtual desktop",
+    "keys": [
+     [
+      "Win",
+      "Ctrl",
+      "Right"
+     ]
+    ],
+    "importance": "core",
+    "source": "https://support.microsoft.com/en-us/windows/keyboard-shortcuts-in-windows-dcc61a57-8ff0-cffe-9796-cb9706c75eec"
+   },
+   {
+    "action": "Previous virtual desktop",
+    "keys": [
+     [
+      "Win",
+      "Ctrl",
+      "Left"
+     ]
+    ],
+    "importance": "core",
+    "source": "https://support.microsoft.com/en-us/windows/keyboard-shortcuts-in-windows-dcc61a57-8ff0-cffe-9796-cb9706c75eec"
+   },
+   {
+    "action": "New virtual desktop",
+    "keys": [
+     [
+      "Win",
+      "Ctrl",
+      "D"
+     ]
+    ],
+    "importance": "useful",
+    "source": "https://support.microsoft.com/en-us/windows/keyboard-shortcuts-in-windows-dcc61a57-8ff0-cffe-9796-cb9706c75eec"
+   },
+   {
+    "action": "Close virtual desktop",
+    "keys": [
+     [
+      "Win",
+      "Ctrl",
+      "F4"
+     ]
+    ],
+    "importance": "advanced",
+    "source": "https://support.microsoft.com/en-us/windows/keyboard-shortcuts-in-windows-dcc61a57-8ff0-cffe-9796-cb9706c75eec"
+   },
+   {
+    "action": "Open taskbar app 1 (1..9,0)",
+    "keys": [
+     [
+      "Win",
+      "1"
+     ]
+    ],
+    "importance": "core",
+    "source": "https://support.microsoft.com/en-us/windows/keyboard-shortcuts-in-windows-dcc61a57-8ff0-cffe-9796-cb9706c75eec"
+   },
+   {
+    "action": "Show/hide desktop",
+    "keys": [
+     [
+      "Win",
+      "D"
+     ]
+    ],
+    "importance": "useful",
+    "source": "https://support.microsoft.com/en-us/windows/keyboard-shortcuts-in-windows-dcc61a57-8ff0-cffe-9796-cb9706c75eec"
+   },
+   {
+    "action": "Close window",
+    "keys": [
+     [
+      "Alt",
+      "F4"
+     ]
+    ],
+    "importance": "core",
+    "source": "https://support.microsoft.com/en-us/windows/keyboard-shortcuts-in-windows-dcc61a57-8ff0-cffe-9796-cb9706c75eec"
+   },
+   {
+    "action": "Lock",
+    "keys": [
+     [
+      "Win",
+      "L"
+     ]
+    ],
+    "importance": "useful",
+    "source": "https://support.microsoft.com/en-us/windows/keyboard-shortcuts-in-windows-dcc61a57-8ff0-cffe-9796-cb9706c75eec"
+   },
+   {
+    "action": "Task Manager",
+    "keys": [
+     [
+      "Ctrl",
+      "Shift",
+      "Escape"
+     ]
+    ],
+    "importance": "useful",
+    "source": "https://support.microsoft.com/en-us/windows/keyboard-shortcuts-in-windows-dcc61a57-8ff0-cffe-9796-cb9706c75eec"
+   }
+  ]
+ },
+ {
+  "id": "win-tools",
+  "title": "Windows 11: capture, clipboard, launchers",
+  "app": "Windows shell",
+  "os": "windows",
+  "items": [
+   {
+    "action": "Region screenshot to clipboard",
+    "keys": [
+     [
+      "Win",
+      "Shift",
+      "S"
+     ]
+    ],
+    "importance": "core",
+    "source": "https://support.microsoft.com/en-us/windows/keyboard-shortcuts-in-windows-dcc61a57-8ff0-cffe-9796-cb9706c75eec"
+   },
+   {
+    "action": "Full-screen screenshot to file",
+    "keys": [
+     [
+      "Win",
+      "PrintScreen"
+     ]
+    ],
+    "importance": "useful",
+    "source": "https://support.microsoft.com/en-us/windows/keyboard-shortcuts-in-windows-dcc61a57-8ff0-cffe-9796-cb9706c75eec"
+   },
+   {
+    "action": "Active window screenshot",
+    "keys": [
+     [
+      "Alt",
+      "PrintScreen"
+     ]
+    ],
+    "importance": "useful",
+    "source": "https://support.microsoft.com/en-us/windows/keyboard-shortcuts-in-windows-dcc61a57-8ff0-cffe-9796-cb9706c75eec"
+   },
+   {
+    "action": "Clipboard history",
+    "keys": [
+     [
+      "Win",
+      "V"
+     ]
+    ],
+    "importance": "core",
+    "source": "https://support.microsoft.com/en-us/windows/keyboard-shortcuts-in-windows-dcc61a57-8ff0-cffe-9796-cb9706c75eec"
+   },
+   {
+    "action": "File Explorer",
+    "keys": [
+     [
+      "Win",
+      "E"
+     ]
+    ],
+    "importance": "core",
+    "source": "https://support.microsoft.com/en-us/windows/keyboard-shortcuts-in-windows-dcc61a57-8ff0-cffe-9796-cb9706c75eec"
+   },
+   {
+    "action": "Run dialog",
+    "keys": [
+     [
+      "Win",
+      "R"
+     ]
+    ],
+    "importance": "useful",
+    "source": "https://support.microsoft.com/en-us/windows/keyboard-shortcuts-in-windows-dcc61a57-8ff0-cffe-9796-cb9706c75eec"
+   },
+   {
+    "action": "Settings",
+    "keys": [
+     [
+      "Win",
+      "I"
+     ]
+    ],
+    "importance": "useful",
+    "source": "https://support.microsoft.com/en-us/windows/keyboard-shortcuts-in-windows-dcc61a57-8ff0-cffe-9796-cb9706c75eec"
+   },
+   {
+    "action": "Quick Link (power user) menu",
+    "keys": [
+     [
+      "Win",
+      "X"
+     ]
+    ],
+    "importance": "useful",
+    "source": "https://support.microsoft.com/en-us/windows/keyboard-shortcuts-in-windows-dcc61a57-8ff0-cffe-9796-cb9706c75eec"
+   },
+   {
+    "action": "Emoji panel",
+    "keys": [
+     [
+      "Win",
+      "."
+     ]
+    ],
+    "importance": "advanced",
+    "source": "https://support.microsoft.com/en-us/windows/keyboard-shortcuts-in-windows-dcc61a57-8ff0-cffe-9796-cb9706c75eec"
+   },
+   {
+    "action": "Screen recording (Snipping Tool)",
+    "keys": [
+     [
+      "Win",
+      "Shift",
+      "R"
+     ]
+    ],
+    "importance": "advanced",
+    "source": "https://support.microsoft.com/en-us/windows/keyboard-shortcuts-in-windows-dcc61a57-8ff0-cffe-9796-cb9706c75eec"
+   },
+   {
+    "action": "OCR text from region",
+    "keys": [
+     [
+      "Win",
+      "Shift",
+      "T"
+     ]
+    ],
+    "importance": "advanced",
+    "source": "https://support.microsoft.com/en-us/windows/keyboard-shortcuts-in-windows-dcc61a57-8ff0-cffe-9796-cb9706c75eec"
+   },
+   {
+    "action": "Notification center",
+    "keys": [
+     [
+      "Win",
+      "N"
+     ]
+    ],
+    "importance": "advanced",
+    "source": "https://support.microsoft.com/en-us/windows/keyboard-shortcuts-in-windows-dcc61a57-8ff0-cffe-9796-cb9706c75eec"
+   }
+  ]
+ },
+ {
+  "id": "browser-tabs",
+  "title": "Browser: tabs and windows (Chrome; Firefox same unless noted)",
+  "app": "Chrome/Firefox",
+  "os": "any",
+  "items": [
+   {
+    "action": "New tab",
+    "keys": [
+     [
+      "Ctrl",
+      "T"
+     ]
+    ],
+    "importance": "core",
+    "source": "https://support.google.com/chrome/answer/157179?hl=en&co=GENIE.Platform%3DDesktop"
+   },
+   {
+    "action": "Close tab",
+    "keys": [
+     [
+      "Ctrl",
+      "W"
+     ]
+    ],
+    "importance": "core",
+    "source": "https://support.google.com/chrome/answer/157179?hl=en&co=GENIE.Platform%3DDesktop"
+   },
+   {
+    "action": "Reopen closed tab",
+    "keys": [
+     [
+      "Ctrl",
+      "Shift",
+      "T"
+     ]
+    ],
+    "importance": "core",
+    "source": "https://support.google.com/chrome/answer/157179?hl=en&co=GENIE.Platform%3DDesktop"
+   },
+   {
+    "action": "Next tab",
+    "keys": [
+     [
+      "Ctrl",
+      "Tab"
+     ]
+    ],
+    "importance": "core",
+    "source": "https://support.google.com/chrome/answer/157179?hl=en&co=GENIE.Platform%3DDesktop"
+   },
+   {
+    "action": "Previous tab",
+    "keys": [
+     [
+      "Ctrl",
+      "Shift",
+      "Tab"
+     ]
+    ],
+    "importance": "core",
+    "source": "https://support.google.com/chrome/answer/157179?hl=en&co=GENIE.Platform%3DDesktop"
+   },
+   {
+    "action": "Next tab (alt)",
+    "keys": [
+     [
+      "Ctrl",
+      "PageDown"
+     ]
+    ],
+    "importance": "useful",
+    "source": "https://support.google.com/chrome/answer/157179?hl=en&co=GENIE.Platform%3DDesktop"
+   },
+   {
+    "action": "Go to tab 1 (Chrome, Windows/Linux; Firefox on Linux uses Alt+1 - unverified)",
+    "keys": [
+     [
+      "Ctrl",
+      "1"
+     ]
+    ],
+    "importance": "useful",
+    "source": "https://support.google.com/chrome/answer/157179?hl=en&co=GENIE.Platform%3DDesktop"
+   },
+   {
+    "action": "Go to last tab",
+    "keys": [
+     [
+      "Ctrl",
+      "9"
+     ]
+    ],
+    "importance": "useful",
+    "source": "https://support.google.com/chrome/answer/157179?hl=en&co=GENIE.Platform%3DDesktop"
+   },
+   {
+    "action": "Move tab right",
+    "keys": [
+     [
+      "Ctrl",
+      "Shift",
+      "PageDown"
+     ]
+    ],
+    "importance": "advanced",
+    "source": "https://support.google.com/chrome/answer/157179?hl=en&co=GENIE.Platform%3DDesktop"
+   },
+   {
+    "action": "New window",
+    "keys": [
+     [
+      "Ctrl",
+      "N"
+     ]
+    ],
+    "importance": "useful",
+    "source": "https://support.google.com/chrome/answer/157179?hl=en&co=GENIE.Platform%3DDesktop"
+   },
+   {
+    "action": "New incognito window (Firefox private: Ctrl+Shift+P - unverified)",
+    "keys": [
+     [
+      "Ctrl",
+      "Shift",
+      "N"
+     ]
+    ],
+    "importance": "useful",
+    "source": "https://support.google.com/chrome/answer/157179?hl=en&co=GENIE.Platform%3DDesktop"
+   },
+   {
+    "action": "Close window",
+    "keys": [
+     [
+      "Ctrl",
+      "Shift",
+      "W"
+     ]
+    ],
+    "importance": "useful",
+    "source": "https://support.google.com/chrome/answer/157179?hl=en&co=GENIE.Platform%3DDesktop"
+   },
+   {
+    "action": "Back",
+    "keys": [
+     [
+      "Alt",
+      "Left"
+     ]
+    ],
+    "importance": "core",
+    "source": "https://support.google.com/chrome/answer/157179?hl=en&co=GENIE.Platform%3DDesktop"
+   },
+   {
+    "action": "Forward",
+    "keys": [
+     [
+      "Alt",
+      "Right"
+     ]
+    ],
+    "importance": "useful",
+    "source": "https://support.google.com/chrome/answer/157179?hl=en&co=GENIE.Platform%3DDesktop"
+   },
+   {
+    "action": "Reload",
+    "keys": [
+     [
+      "Ctrl",
+      "R"
+     ]
+    ],
+    "importance": "core",
+    "source": "https://support.google.com/chrome/answer/157179?hl=en&co=GENIE.Platform%3DDesktop"
+   },
+   {
+    "action": "Hard reload",
+    "keys": [
+     [
+      "Ctrl",
+      "Shift",
+      "R"
+     ]
+    ],
+    "importance": "useful",
+    "source": "https://support.google.com/chrome/answer/157179?hl=en&co=GENIE.Platform%3DDesktop"
+   },
+   {
+    "action": "Full screen",
+    "keys": [
+     [
+      "F11"
+     ]
+    ],
+    "importance": "advanced",
+    "source": "https://support.google.com/chrome/answer/157179?hl=en&co=GENIE.Platform%3DDesktop"
+   }
+  ]
+ },
+ {
+  "id": "browser-find",
+  "title": "Browser: address bar, find, history, devtools",
+  "app": "Chrome/Firefox",
+  "os": "any",
+  "items": [
+   {
+    "action": "Focus address bar",
+    "keys": [
+     [
+      "Ctrl",
+      "L"
+     ]
+    ],
+    "importance": "core",
+    "source": "https://support.google.com/chrome/answer/157179?hl=en&co=GENIE.Platform%3DDesktop"
+   },
+   {
+    "action": "Focus address bar (alt)",
+    "keys": [
+     [
+      "Alt",
+      "D"
+     ]
+    ],
+    "importance": "useful",
+    "source": "https://support.google.com/chrome/answer/157179?hl=en&co=GENIE.Platform%3DDesktop"
+   },
+   {
+    "action": "Web search from anywhere",
+    "keys": [
+     [
+      "Ctrl",
+      "K"
+     ]
+    ],
+    "importance": "useful",
+    "source": "https://support.google.com/chrome/answer/157179?hl=en&co=GENIE.Platform%3DDesktop"
+   },
+   {
+    "action": "Find in page",
+    "keys": [
+     [
+      "Ctrl",
+      "F"
+     ]
+    ],
+    "importance": "core",
+    "source": "https://support.google.com/chrome/answer/157179?hl=en&co=GENIE.Platform%3DDesktop"
+   },
+   {
+    "action": "Next match",
+    "keys": [
+     [
+      "Ctrl",
+      "G"
+     ]
+    ],
+    "importance": "core",
+    "source": "https://support.google.com/chrome/answer/157179?hl=en&co=GENIE.Platform%3DDesktop"
+   },
+   {
+    "action": "Previous match",
+    "keys": [
+     [
+      "Ctrl",
+      "Shift",
+      "G"
+     ]
+    ],
+    "importance": "useful",
+    "source": "https://support.google.com/chrome/answer/157179?hl=en&co=GENIE.Platform%3DDesktop"
+   },
+   {
+    "action": "History (Chrome; Firefox library: Ctrl+Shift+H)",
+    "keys": [
+     [
+      "Ctrl",
+      "H"
+     ]
+    ],
+    "importance": "useful",
+    "source": "https://support.google.com/chrome/answer/157179?hl=en&co=GENIE.Platform%3DDesktop"
+   },
+   {
+    "action": "Firefox history library",
+    "keys": [
+     [
+      "Ctrl",
+      "Shift",
+      "H"
+     ]
+    ],
+    "importance": "useful",
+    "source": "https://raw.githubusercontent.com/mozilla-firefox/firefox/main/browser/base/content/browser-sets.inc.xhtml + browser/locales/en-US/browser/browserSets.ftl (HEAD cc211618aae8)"
+   },
+   {
+    "action": "Downloads (Chrome; Firefox on Linux: Ctrl+Shift+Y)",
+    "keys": [
+     [
+      "Ctrl",
+      "J"
+     ]
+    ],
+    "importance": "useful",
+    "source": "https://support.google.com/chrome/answer/157179?hl=en&co=GENIE.Platform%3DDesktop"
+   },
+   {
+    "action": "Bookmark page",
+    "keys": [
+     [
+      "Ctrl",
+      "D"
+     ]
+    ],
+    "importance": "useful",
+    "source": "https://support.google.com/chrome/answer/157179?hl=en&co=GENIE.Platform%3DDesktop"
+   },
+   {
+    "action": "Developer tools",
+    "keys": [
+     [
+      "F12"
+     ]
+    ],
+    "importance": "core",
+    "source": "https://support.google.com/chrome/answer/157179?hl=en&co=GENIE.Platform%3DDesktop"
+   },
+   {
+    "action": "Developer tools / console (Chrome)",
+    "keys": [
+     [
+      "Ctrl",
+      "Shift",
+      "J"
+     ]
+    ],
+    "importance": "useful",
+    "source": "https://support.google.com/chrome/answer/157179?hl=en&co=GENIE.Platform%3DDesktop"
+   },
+   {
+    "action": "View page source",
+    "keys": [
+     [
+      "Ctrl",
+      "U"
+     ]
+    ],
+    "importance": "advanced",
+    "source": "https://raw.githubusercontent.com/mozilla-firefox/firefox/main/browser/base/content/browser-sets.inc.xhtml + browser/locales/en-US/browser/browserSets.ftl (HEAD cc211618aae8)"
+   },
+   {
+    "action": "Zoom reset",
+    "keys": [
+     [
+      "Ctrl",
+      "0"
+     ]
+    ],
+    "importance": "useful",
+    "source": "https://support.google.com/chrome/answer/157179?hl=en&co=GENIE.Platform%3DDesktop"
+   },
+   {
+    "action": "Chrome task manager",
+    "keys": [
+     [
+      "Shift",
+      "Escape"
+     ]
+    ],
+    "importance": "advanced",
+    "source": "https://support.google.com/chrome/answer/157179?hl=en&co=GENIE.Platform%3DDesktop"
+   }
+  ]
+ },
+ {
+  "id": "vscode-nav",
+  "title": "VS Code: navigation and panels",
+  "app": "VS Code",
+  "os": "any",
+  "items": [
+   {
+    "action": "Command palette",
+    "keys": [
+     [
+      "Ctrl",
+      "Shift",
+      "P"
+     ]
+    ],
+    "importance": "core",
+    "source": "https://code.visualstudio.com/shortcuts/keyboard-shortcuts-linux.pdf"
+   },
+   {
+    "action": "Quick open file",
+    "keys": [
+     [
+      "Ctrl",
+      "P"
+     ]
+    ],
+    "importance": "core",
+    "source": "https://code.visualstudio.com/shortcuts/keyboard-shortcuts-linux.pdf"
+   },
+   {
+    "action": "Go to line",
+    "keys": [
+     [
+      "Ctrl",
+      "G"
+     ]
+    ],
+    "importance": "core",
+    "source": "https://code.visualstudio.com/shortcuts/keyboard-shortcuts-linux.pdf"
+   },
+   {
+    "action": "Go to symbol in file",
+    "keys": [
+     [
+      "Ctrl",
+      "Shift",
+      "O"
+     ]
+    ],
+    "importance": "core",
+    "source": "https://code.visualstudio.com/shortcuts/keyboard-shortcuts-linux.pdf"
+   },
+   {
+    "action": "Show all symbols",
+    "keys": [
+     [
+      "Ctrl",
+      "T"
+     ]
+    ],
+    "importance": "useful",
+    "source": "https://code.visualstudio.com/shortcuts/keyboard-shortcuts-linux.pdf"
+   },
+   {
+    "action": "Go to definition",
+    "keys": [
+     [
+      "F12"
+     ]
+    ],
+    "importance": "core",
+    "source": "https://code.visualstudio.com/shortcuts/keyboard-shortcuts-linux.pdf"
+   },
+   {
+    "action": "Show references",
+    "keys": [
+     [
+      "Shift",
+      "F12"
+     ]
+    ],
+    "importance": "useful",
+    "source": "https://code.visualstudio.com/shortcuts/keyboard-shortcuts-linux.pdf"
+   },
+   {
+    "action": "Rename symbol",
+    "keys": [
+     [
+      "F2"
+     ]
+    ],
+    "importance": "core",
+    "source": "https://code.visualstudio.com/shortcuts/keyboard-shortcuts-linux.pdf"
+   },
+   {
+    "action": "Quick fix",
+    "keys": [
+     [
+      "Ctrl",
+      "."
+     ]
+    ],
+    "importance": "useful",
+    "source": "https://code.visualstudio.com/shortcuts/keyboard-shortcuts-linux.pdf"
+   },
+   {
+    "action": "Toggle terminal",
+    "keys": [
+     [
+      "Ctrl",
+      "`"
+     ]
+    ],
+    "importance": "core",
+    "source": "https://code.visualstudio.com/shortcuts/keyboard-shortcuts-linux.pdf"
+   },
+   {
+    "action": "New terminal",
+    "keys": [
+     [
+      "Ctrl",
+      "Shift",
+      "`"
+     ]
+    ],
+    "importance": "useful",
+    "source": "https://code.visualstudio.com/shortcuts/keyboard-shortcuts-linux.pdf"
+   },
+   {
+    "action": "Toggle sidebar",
+    "keys": [
+     [
+      "Ctrl",
+      "B"
+     ]
+    ],
+    "importance": "useful",
+    "source": "https://code.visualstudio.com/shortcuts/keyboard-shortcuts-linux.pdf"
+   },
+   {
+    "action": "Search in files",
+    "keys": [
+     [
+      "Ctrl",
+      "Shift",
+      "F"
+     ]
+    ],
+    "importance": "core",
+    "source": "https://code.visualstudio.com/shortcuts/keyboard-shortcuts-linux.pdf"
+   },
+   {
+    "action": "Problems panel",
+    "keys": [
+     [
+      "Ctrl",
+      "Shift",
+      "M"
+     ]
+    ],
+    "importance": "useful",
+    "source": "https://code.visualstudio.com/shortcuts/keyboard-shortcuts-linux.pdf"
+   },
+   {
+    "action": "Next error",
+    "keys": [
+     [
+      "F8"
+     ]
+    ],
+    "importance": "useful",
+    "source": "https://code.visualstudio.com/shortcuts/keyboard-shortcuts-linux.pdf"
+   },
+   {
+    "action": "Split editor",
+    "keys": [
+     [
+      "Ctrl",
+      "\\"
+     ]
+    ],
+    "importance": "useful",
+    "source": "https://code.visualstudio.com/shortcuts/keyboard-shortcuts-linux.pdf"
+   },
+   {
+    "action": "Focus editor group 1",
+    "keys": [
+     [
+      "Ctrl",
+      "1"
+     ]
+    ],
+    "importance": "useful",
+    "source": "https://code.visualstudio.com/shortcuts/keyboard-shortcuts-linux.pdf"
+   },
+   {
+    "action": "Reopen closed editor",
+    "keys": [
+     [
+      "Ctrl",
+      "Shift",
+      "T"
+     ]
+    ],
+    "importance": "useful",
+    "source": "https://code.visualstudio.com/shortcuts/keyboard-shortcuts-linux.pdf"
+   }
+  ]
+ },
+ {
+  "id": "vscode-edit-linux",
+  "title": "VS Code: editing and multi-cursor (Linux)",
+  "app": "VS Code",
+  "os": "linux",
+  "items": [
+   {
+    "action": "Toggle line comment",
+    "keys": [
+     [
+      "Ctrl",
+      "/"
+     ]
+    ],
+    "importance": "core",
+    "source": "https://code.visualstudio.com/shortcuts/keyboard-shortcuts-linux.pdf"
+   },
+   {
+    "action": "Move line down",
+    "keys": [
+     [
+      "Alt",
+      "Down"
+     ]
+    ],
+    "importance": "core",
+    "source": "https://code.visualstudio.com/shortcuts/keyboard-shortcuts-linux.pdf"
+   },
+   {
+    "action": "Move line up",
+    "keys": [
+     [
+      "Alt",
+      "Up"
+     ]
+    ],
+    "importance": "core",
+    "source": "https://code.visualstudio.com/shortcuts/keyboard-shortcuts-linux.pdf"
+   },
+   {
+    "action": "Delete line",
+    "keys": [
+     [
+      "Ctrl",
+      "Shift",
+      "K"
+     ]
+    ],
+    "importance": "core",
+    "source": "https://code.visualstudio.com/shortcuts/keyboard-shortcuts-linux.pdf"
+   },
+   {
+    "action": "Insert line below",
+    "keys": [
+     [
+      "Ctrl",
+      "Enter"
+     ]
+    ],
+    "importance": "useful",
+    "source": "https://code.visualstudio.com/shortcuts/keyboard-shortcuts-linux.pdf"
+   },
+   {
+    "action": "Insert line above",
+    "keys": [
+     [
+      "Ctrl",
+      "Shift",
+      "Enter"
+     ]
+    ],
+    "importance": "useful",
+    "source": "https://code.visualstudio.com/shortcuts/keyboard-shortcuts-linux.pdf"
+   },
+   {
+    "action": "Add selection to next match",
+    "keys": [
+     [
+      "Ctrl",
+      "D"
+     ]
+    ],
+    "importance": "core",
+    "source": "https://code.visualstudio.com/shortcuts/keyboard-shortcuts-linux.pdf"
+   },
+   {
+    "action": "Select all occurrences",
+    "keys": [
+     [
+      "Ctrl",
+      "Shift",
+      "L"
+     ]
+    ],
+    "importance": "core",
+    "source": "https://code.visualstudio.com/shortcuts/keyboard-shortcuts-linux.pdf"
+   },
+   {
+    "action": "Cursor at end of each selected line",
+    "keys": [
+     [
+      "Shift",
+      "Alt",
+      "I"
+     ]
+    ],
+    "importance": "useful",
+    "source": "https://code.visualstudio.com/shortcuts/keyboard-shortcuts-linux.pdf"
+   },
+   {
+    "action": "Undo last cursor op",
+    "keys": [
+     [
+      "Ctrl",
+      "U"
+     ]
+    ],
+    "importance": "advanced",
+    "source": "https://code.visualstudio.com/shortcuts/keyboard-shortcuts-linux.pdf"
+   },
+   {
+    "action": "Select line",
+    "keys": [
+     [
+      "Ctrl",
+      "L"
+     ]
+    ],
+    "importance": "useful",
+    "source": "https://code.visualstudio.com/shortcuts/keyboard-shortcuts-linux.pdf"
+   },
+   {
+    "action": "Expand selection",
+    "keys": [
+     [
+      "Shift",
+      "Alt",
+      "Right"
+     ]
+    ],
+    "importance": "useful",
+    "source": "https://code.visualstudio.com/shortcuts/keyboard-shortcuts-linux.pdf"
+   },
+   {
+    "action": "Jump to matching bracket",
+    "keys": [
+     [
+      "Ctrl",
+      "Shift",
+      "\\"
+     ]
+    ],
+    "importance": "useful",
+    "source": "https://code.visualstudio.com/shortcuts/keyboard-shortcuts-linux.pdf"
+   },
+   {
+    "action": "Indent line",
+    "keys": [
+     [
+      "Ctrl",
+      "]"
+     ]
+    ],
+    "importance": "useful",
+    "source": "https://code.visualstudio.com/shortcuts/keyboard-shortcuts-linux.pdf"
+   },
+   {
+    "action": "Trigger suggestion",
+    "keys": [
+     [
+      "Ctrl",
+      "Space"
+     ]
+    ],
+    "importance": "useful",
+    "source": "https://code.visualstudio.com/shortcuts/keyboard-shortcuts-linux.pdf"
+   },
+   {
+    "action": "Insert cursor below",
+    "keys": [
+     [
+      "Shift",
+      "Alt",
+      "Down"
+     ]
+    ],
+    "importance": "core",
+    "source": "https://code.visualstudio.com/shortcuts/keyboard-shortcuts-linux.pdf"
+   },
+   {
+    "action": "Toggle block comment",
+    "keys": [
+     [
+      "Ctrl",
+      "Shift",
+      "A"
+     ]
+    ],
+    "importance": "useful",
+    "source": "https://code.visualstudio.com/shortcuts/keyboard-shortcuts-linux.pdf"
+   },
+   {
+    "action": "Format document",
+    "keys": [
+     [
+      "Ctrl",
+      "Shift",
+      "I"
+     ]
+    ],
+    "importance": "useful",
+    "source": "https://code.visualstudio.com/shortcuts/keyboard-shortcuts-linux.pdf"
+   },
+   {
+    "action": "Go back",
+    "keys": [
+     [
+      "Ctrl",
+      "Alt",
+      "-"
+     ]
+    ],
+    "importance": "useful",
+    "source": "https://code.visualstudio.com/shortcuts/keyboard-shortcuts-linux.pdf"
+   }
+  ]
+ },
+ {
+  "id": "vscode-edit-windows",
+  "title": "VS Code: editing and multi-cursor (Windows)",
+  "app": "VS Code",
+  "os": "windows",
+  "items": [
+   {
+    "action": "Toggle line comment",
+    "keys": [
+     [
+      "Ctrl",
+      "/"
+     ]
+    ],
+    "importance": "core",
+    "source": "https://code.visualstudio.com/shortcuts/keyboard-shortcuts-windows.pdf"
+   },
+   {
+    "action": "Move line down",
+    "keys": [
+     [
+      "Alt",
+      "Down"
+     ]
+    ],
+    "importance": "core",
+    "source": "https://code.visualstudio.com/shortcuts/keyboard-shortcuts-windows.pdf"
+   },
+   {
+    "action": "Move line up",
+    "keys": [
+     [
+      "Alt",
+      "Up"
+     ]
+    ],
+    "importance": "core",
+    "source": "https://code.visualstudio.com/shortcuts/keyboard-shortcuts-windows.pdf"
+   },
+   {
+    "action": "Delete line",
+    "keys": [
+     [
+      "Ctrl",
+      "Shift",
+      "K"
+     ]
+    ],
+    "importance": "core",
+    "source": "https://code.visualstudio.com/shortcuts/keyboard-shortcuts-windows.pdf"
+   },
+   {
+    "action": "Insert line below",
+    "keys": [
+     [
+      "Ctrl",
+      "Enter"
+     ]
+    ],
+    "importance": "useful",
+    "source": "https://code.visualstudio.com/shortcuts/keyboard-shortcuts-windows.pdf"
+   },
+   {
+    "action": "Insert line above",
+    "keys": [
+     [
+      "Ctrl",
+      "Shift",
+      "Enter"
+     ]
+    ],
+    "importance": "useful",
+    "source": "https://code.visualstudio.com/shortcuts/keyboard-shortcuts-windows.pdf"
+   },
+   {
+    "action": "Add selection to next match",
+    "keys": [
+     [
+      "Ctrl",
+      "D"
+     ]
+    ],
+    "importance": "core",
+    "source": "https://code.visualstudio.com/shortcuts/keyboard-shortcuts-windows.pdf"
+   },
+   {
+    "action": "Select all occurrences",
+    "keys": [
+     [
+      "Ctrl",
+      "Shift",
+      "L"
+     ]
+    ],
+    "importance": "core",
+    "source": "https://code.visualstudio.com/shortcuts/keyboard-shortcuts-windows.pdf"
+   },
+   {
+    "action": "Cursor at end of each selected line",
+    "keys": [
+     [
+      "Shift",
+      "Alt",
+      "I"
+     ]
+    ],
+    "importance": "useful",
+    "source": "https://code.visualstudio.com/shortcuts/keyboard-shortcuts-windows.pdf"
+   },
+   {
+    "action": "Undo last cursor op",
+    "keys": [
+     [
+      "Ctrl",
+      "U"
+     ]
+    ],
+    "importance": "advanced",
+    "source": "https://code.visualstudio.com/shortcuts/keyboard-shortcuts-windows.pdf"
+   },
+   {
+    "action": "Select line",
+    "keys": [
+     [
+      "Ctrl",
+      "L"
+     ]
+    ],
+    "importance": "useful",
+    "source": "https://code.visualstudio.com/shortcuts/keyboard-shortcuts-windows.pdf"
+   },
+   {
+    "action": "Expand selection",
+    "keys": [
+     [
+      "Shift",
+      "Alt",
+      "Right"
+     ]
+    ],
+    "importance": "useful",
+    "source": "https://code.visualstudio.com/shortcuts/keyboard-shortcuts-windows.pdf"
+   },
+   {
+    "action": "Jump to matching bracket",
+    "keys": [
+     [
+      "Ctrl",
+      "Shift",
+      "\\"
+     ]
+    ],
+    "importance": "useful",
+    "source": "https://code.visualstudio.com/shortcuts/keyboard-shortcuts-windows.pdf"
+   },
+   {
+    "action": "Indent line",
+    "keys": [
+     [
+      "Ctrl",
+      "]"
+     ]
+    ],
+    "importance": "useful",
+    "source": "https://code.visualstudio.com/shortcuts/keyboard-shortcuts-windows.pdf"
+   },
+   {
+    "action": "Trigger suggestion",
+    "keys": [
+     [
+      "Ctrl",
+      "Space"
+     ]
+    ],
+    "importance": "useful",
+    "source": "https://code.visualstudio.com/shortcuts/keyboard-shortcuts-windows.pdf"
+   },
+   {
+    "action": "Insert cursor below",
+    "keys": [
+     [
+      "Ctrl",
+      "Alt",
+      "Down"
+     ]
+    ],
+    "importance": "core",
+    "source": "https://code.visualstudio.com/shortcuts/keyboard-shortcuts-windows.pdf"
+   },
+   {
+    "action": "Copy line down",
+    "keys": [
+     [
+      "Shift",
+      "Alt",
+      "Down"
+     ]
+    ],
+    "importance": "useful",
+    "source": "https://code.visualstudio.com/shortcuts/keyboard-shortcuts-windows.pdf"
+   },
+   {
+    "action": "Toggle block comment",
+    "keys": [
+     [
+      "Shift",
+      "Alt",
+      "A"
+     ]
+    ],
+    "importance": "useful",
+    "source": "https://code.visualstudio.com/shortcuts/keyboard-shortcuts-windows.pdf"
+   },
+   {
+    "action": "Format document",
+    "keys": [
+     [
+      "Shift",
+      "Alt",
+      "F"
+     ]
+    ],
+    "importance": "useful",
+    "source": "https://code.visualstudio.com/shortcuts/keyboard-shortcuts-windows.pdf"
+   },
+   {
+    "action": "Go back",
+    "keys": [
+     [
+      "Alt",
+      "Left"
+     ]
+    ],
+    "importance": "useful",
+    "source": "https://code.visualstudio.com/shortcuts/keyboard-shortcuts-windows.pdf"
+   }
+  ]
+ },
+ {
+  "id": "readline",
+  "title": "Bash/readline (emacs mode)",
+  "app": "bash",
+  "os": "any",
+  "items": [
+   {
+    "action": "Start of line",
+    "keys": [
+     [
+      "Ctrl",
+      "A"
+     ]
+    ],
+    "importance": "core",
+    "source": "https://tiswww.case.edu/php/chet/readline/rluserman.html"
+   },
+   {
+    "action": "End of line",
+    "keys": [
+     [
+      "Ctrl",
+      "E"
+     ]
+    ],
+    "importance": "core",
+    "source": "https://tiswww.case.edu/php/chet/readline/rluserman.html"
+   },
+   {
+    "action": "Back one word",
+    "keys": [
+     [
+      "Alt",
+      "B"
+     ]
+    ],
+    "importance": "core",
+    "source": "https://tiswww.case.edu/php/chet/readline/rluserman.html"
+   },
+   {
+    "action": "Forward one word",
+    "keys": [
+     [
+      "Alt",
+      "F"
+     ]
+    ],
+    "importance": "core",
+    "source": "https://tiswww.case.edu/php/chet/readline/rluserman.html"
+   },
+   {
+    "action": "Kill to end of line",
+    "keys": [
+     [
+      "Ctrl",
+      "K"
+     ]
+    ],
+    "importance": "core",
+    "source": "https://tiswww.case.edu/php/chet/readline/rluserman.html"
+   },
+   {
+    "action": "Kill to start of line",
+    "keys": [
+     [
+      "Ctrl",
+      "U"
+     ]
+    ],
+    "importance": "core",
+    "source": "https://tiswww.case.edu/php/chet/readline/rluserman.html"
+   },
+   {
+    "action": "Kill previous word (whitespace)",
+    "keys": [
+     [
+      "Ctrl",
+      "W"
+     ]
+    ],
+    "importance": "core",
+    "source": "https://tiswww.case.edu/php/chet/readline/rluserman.html"
+   },
+   {
+    "action": "Kill previous word",
+    "keys": [
+     [
+      "Alt",
+      "Backspace"
+     ]
+    ],
+    "importance": "useful",
+    "source": "https://tiswww.case.edu/php/chet/readline/rluserman.html"
+   },
+   {
+    "action": "Kill next word",
+    "keys": [
+     [
+      "Alt",
+      "D"
+     ]
+    ],
+    "importance": "useful",
+    "source": "https://tiswww.case.edu/php/chet/readline/rluserman.html"
+   },
+   {
+    "action": "Yank (paste kill ring)",
+    "keys": [
+     [
+      "Ctrl",
+      "Y"
+     ]
+    ],
+    "importance": "core",
+    "source": "https://tiswww.case.edu/php/chet/readline/rluserman.html"
+   },
+   {
+    "action": "Rotate kill ring",
+    "keys": [
+     [
+      "Alt",
+      "Y"
+     ]
+    ],
+    "importance": "advanced",
+    "source": "https://tiswww.case.edu/php/chet/readline/rluserman.html"
+   },
+   {
+    "action": "Reverse history search",
+    "keys": [
+     [
+      "Ctrl",
+      "R"
+     ]
+    ],
+    "importance": "core",
+    "source": "https://tiswww.case.edu/php/chet/readline/rluserman.html"
+   },
+   {
+    "action": "Previous history",
+    "keys": [
+     [
+      "Ctrl",
+      "P"
+     ]
+    ],
+    "importance": "useful",
+    "source": "https://tiswww.case.edu/php/chet/readline/rluserman.html"
+   },
+   {
+    "action": "Insert last argument",
+    "keys": [
+     [
+      "Alt",
+      "."
+     ]
+    ],
+    "importance": "core",
+    "source": "https://tiswww.case.edu/php/chet/readline/rluserman.html"
+   },
+   {
+    "action": "Clear screen",
+    "keys": [
+     [
+      "Ctrl",
+      "L"
+     ]
+    ],
+    "importance": "core",
+    "source": "https://tiswww.case.edu/php/chet/readline/rluserman.html"
+   },
+   {
+    "action": "Undo",
+    "keys": [
+     [
+      "Ctrl",
+      "_"
+     ]
+    ],
+    "importance": "useful",
+    "source": "https://tiswww.case.edu/php/chet/readline/rluserman.html"
+   },
+   {
+    "action": "Transpose characters",
+    "keys": [
+     [
+      "Ctrl",
+      "T"
+     ]
+    ],
+    "importance": "advanced",
+    "source": "https://tiswww.case.edu/php/chet/readline/rluserman.html"
+   },
+   {
+    "action": "Delete char / EOF",
+    "keys": [
+     [
+      "Ctrl",
+      "D"
+     ]
+    ],
+    "importance": "useful",
+    "source": "https://tiswww.case.edu/php/chet/readline/rluserman.html"
+   }
+  ]
+ },
+ {
+  "id": "ptyxis",
+  "title": "Ptyxis (Fedora GNOME terminal)",
+  "app": "Ptyxis",
+  "os": "linux",
+  "items": [
+   {
+    "action": "Copy",
+    "keys": [
+     [
+      "Ctrl",
+      "Shift",
+      "C"
+     ]
+    ],
+    "importance": "core",
+    "source": "https://gitlab.gnome.org/chergert/ptyxis src/org.gnome.Ptyxis.gschema.xml.in (commit 2df3d4cfc2e2)"
+   },
+   {
+    "action": "Paste",
+    "keys": [
+     [
+      "Ctrl",
+      "Shift",
+      "V"
+     ]
+    ],
+    "importance": "core",
+    "source": "https://gitlab.gnome.org/chergert/ptyxis src/org.gnome.Ptyxis.gschema.xml.in (commit 2df3d4cfc2e2)"
+   },
+   {
+    "action": "New tab",
+    "keys": [
+     [
+      "Ctrl",
+      "Shift",
+      "T"
+     ]
+    ],
+    "importance": "core",
+    "source": "https://gitlab.gnome.org/chergert/ptyxis src/org.gnome.Ptyxis.gschema.xml.in (commit 2df3d4cfc2e2)"
+   },
+   {
+    "action": "Close tab",
+    "keys": [
+     [
+      "Ctrl",
+      "Shift",
+      "W"
+     ]
+    ],
+    "importance": "core",
+    "source": "https://gitlab.gnome.org/chergert/ptyxis src/org.gnome.Ptyxis.gschema.xml.in (commit 2df3d4cfc2e2)"
+   },
+   {
+    "action": "Next tab",
+    "keys": [
+     [
+      "Ctrl",
+      "PageDown"
+     ]
+    ],
+    "importance": "core",
+    "source": "https://gitlab.gnome.org/chergert/ptyxis src/org.gnome.Ptyxis.gschema.xml.in (commit 2df3d4cfc2e2)"
+   },
+   {
+    "action": "Previous tab",
+    "keys": [
+     [
+      "Ctrl",
+      "PageUp"
+     ]
+    ],
+    "importance": "core",
+    "source": "https://gitlab.gnome.org/chergert/ptyxis src/org.gnome.Ptyxis.gschema.xml.in (commit 2df3d4cfc2e2)"
+   },
+   {
+    "action": "Go to tab 1 (1..9, 0=10)",
+    "keys": [
+     [
+      "Alt",
+      "1"
+     ]
+    ],
+    "importance": "useful",
+    "source": "https://gitlab.gnome.org/chergert/ptyxis src/org.gnome.Ptyxis.gschema.xml.in (commit 2df3d4cfc2e2)"
+   },
+   {
+    "action": "Move tab right",
+    "keys": [
+     [
+      "Ctrl",
+      "Shift",
+      "PageDown"
+     ]
+    ],
+    "importance": "advanced",
+    "source": "https://gitlab.gnome.org/chergert/ptyxis src/org.gnome.Ptyxis.gschema.xml.in (commit 2df3d4cfc2e2)"
+   },
+   {
+    "action": "Reopen closed tab",
+    "keys": [
+     [
+      "Ctrl",
+      "Shift",
+      "Alt",
+      "T"
+     ]
+    ],
+    "importance": "advanced",
+    "source": "https://gitlab.gnome.org/chergert/ptyxis src/org.gnome.Ptyxis.gschema.xml.in (commit 2df3d4cfc2e2)"
+   },
+   {
+    "action": "New window",
+    "keys": [
+     [
+      "Ctrl",
+      "Shift",
+      "N"
+     ]
+    ],
+    "importance": "useful",
+    "source": "https://gitlab.gnome.org/chergert/ptyxis src/org.gnome.Ptyxis.gschema.xml.in (commit 2df3d4cfc2e2)"
+   },
+   {
+    "action": "Tab overview",
+    "keys": [
+     [
+      "Ctrl",
+      "Shift",
+      "O"
+     ]
+    ],
+    "importance": "advanced",
+    "source": "https://gitlab.gnome.org/chergert/ptyxis src/org.gnome.Ptyxis.gschema.xml.in (commit 2df3d4cfc2e2)"
+   },
+   {
+    "action": "Search scrollback",
+    "keys": [
+     [
+      "Ctrl",
+      "Shift",
+      "F"
+     ]
+    ],
+    "importance": "useful",
+    "source": "https://gitlab.gnome.org/chergert/ptyxis src/org.gnome.Ptyxis.gschema.xml.in (commit 2df3d4cfc2e2)"
+   },
+   {
+    "action": "Close window",
+    "keys": [
+     [
+      "Ctrl",
+      "Shift",
+      "Q"
+     ]
+    ],
+    "importance": "useful",
+    "source": "https://gitlab.gnome.org/chergert/ptyxis src/org.gnome.Ptyxis.gschema.xml.in (commit 2df3d4cfc2e2)"
+   },
+   {
+    "action": "Zoom in",
+    "keys": [
+     [
+      "Ctrl",
+      "Plus"
+     ]
+    ],
+    "importance": "advanced",
+    "source": "https://gitlab.gnome.org/chergert/ptyxis src/org.gnome.Ptyxis.gschema.xml.in (commit 2df3d4cfc2e2)"
+   }
+  ]
+ },
+ {
+  "id": "windows-terminal",
+  "title": "Windows Terminal",
+  "app": "Windows Terminal",
+  "os": "windows",
+  "items": [
+   {
+    "action": "Copy",
+    "keys": [
+     [
+      "Ctrl",
+      "Shift",
+      "C"
+     ]
+    ],
+    "importance": "core",
+    "source": "https://raw.githubusercontent.com/microsoft/terminal/main/src/cascadia/TerminalSettingsModel/defaults.json (HEAD 296816d52f92)"
+   },
+   {
+    "action": "Paste",
+    "keys": [
+     [
+      "Ctrl",
+      "Shift",
+      "V"
+     ]
+    ],
+    "importance": "core",
+    "source": "https://raw.githubusercontent.com/microsoft/terminal/main/src/cascadia/TerminalSettingsModel/defaults.json (HEAD 296816d52f92)"
+   },
+   {
+    "action": "New tab",
+    "keys": [
+     [
+      "Ctrl",
+      "Shift",
+      "T"
+     ]
+    ],
+    "importance": "core",
+    "source": "https://raw.githubusercontent.com/microsoft/terminal/main/src/cascadia/TerminalSettingsModel/defaults.json (HEAD 296816d52f92)"
+   },
+   {
+    "action": "Close pane/tab",
+    "keys": [
+     [
+      "Ctrl",
+      "Shift",
+      "W"
+     ]
+    ],
+    "importance": "core",
+    "source": "https://raw.githubusercontent.com/microsoft/terminal/main/src/cascadia/TerminalSettingsModel/defaults.json (HEAD 296816d52f92)"
+   },
+   {
+    "action": "Next tab",
+    "keys": [
+     [
+      "Ctrl",
+      "Tab"
+     ]
+    ],
+    "importance": "core",
+    "source": "https://raw.githubusercontent.com/microsoft/terminal/main/src/cascadia/TerminalSettingsModel/defaults.json (HEAD 296816d52f92)"
+   },
+   {
+    "action": "Previous tab",
+    "keys": [
+     [
+      "Ctrl",
+      "Shift",
+      "Tab"
+     ]
+    ],
+    "importance": "core",
+    "source": "https://raw.githubusercontent.com/microsoft/terminal/main/src/cascadia/TerminalSettingsModel/defaults.json (HEAD 296816d52f92)"
+   },
+   {
+    "action": "Go to tab 1 (1..8)",
+    "keys": [
+     [
+      "Ctrl",
+      "Alt",
+      "1"
+     ]
+    ],
+    "importance": "useful",
+    "source": "https://raw.githubusercontent.com/microsoft/terminal/main/src/cascadia/TerminalSettingsModel/defaults.json (HEAD 296816d52f92)"
+   },
+   {
+    "action": "New tab with profile 1",
+    "keys": [
+     [
+      "Ctrl",
+      "Shift",
+      "1"
+     ]
+    ],
+    "importance": "useful",
+    "source": "https://raw.githubusercontent.com/microsoft/terminal/main/src/cascadia/TerminalSettingsModel/defaults.json (HEAD 296816d52f92)"
+   },
+   {
+    "action": "Duplicate tab",
+    "keys": [
+     [
+      "Ctrl",
+      "Shift",
+      "D"
+     ]
+    ],
+    "importance": "useful",
+    "source": "https://raw.githubusercontent.com/microsoft/terminal/main/src/cascadia/TerminalSettingsModel/defaults.json (HEAD 296816d52f92)"
+   },
+   {
+    "action": "Split pane right",
+    "keys": [
+     [
+      "Alt",
+      "Shift",
+      "Plus"
+     ]
+    ],
+    "importance": "useful",
+    "source": "https://raw.githubusercontent.com/microsoft/terminal/main/src/cascadia/TerminalSettingsModel/defaults.json (HEAD 296816d52f92)"
+   },
+   {
+    "action": "Split pane down",
+    "keys": [
+     [
+      "Alt",
+      "Shift",
+      "-"
+     ]
+    ],
+    "importance": "useful",
+    "source": "https://raw.githubusercontent.com/microsoft/terminal/main/src/cascadia/TerminalSettingsModel/defaults.json (HEAD 296816d52f92)"
+   },
+   {
+    "action": "Move focus between panes",
+    "keys": [
+     [
+      "Alt",
+      "Left"
+     ]
+    ],
+    "importance": "useful",
+    "source": "https://raw.githubusercontent.com/microsoft/terminal/main/src/cascadia/TerminalSettingsModel/defaults.json (HEAD 296816d52f92)"
+   },
+   {
+    "action": "Command palette",
+    "keys": [
+     [
+      "Ctrl",
+      "Shift",
+      "P"
+     ]
+    ],
+    "importance": "useful",
+    "source": "https://raw.githubusercontent.com/microsoft/terminal/main/src/cascadia/TerminalSettingsModel/defaults.json (HEAD 296816d52f92)"
+   },
+   {
+    "action": "Find",
+    "keys": [
+     [
+      "Ctrl",
+      "Shift",
+      "F"
+     ]
+    ],
+    "importance": "useful",
+    "source": "https://raw.githubusercontent.com/microsoft/terminal/main/src/cascadia/TerminalSettingsModel/defaults.json (HEAD 296816d52f92)"
+   },
+   {
+    "action": "Settings",
+    "keys": [
+     [
+      "Ctrl",
+      ","
+     ]
+    ],
+    "importance": "advanced",
+    "source": "https://raw.githubusercontent.com/microsoft/terminal/main/src/cascadia/TerminalSettingsModel/defaults.json (HEAD 296816d52f92)"
+   },
+   {
+    "action": "Scroll up a page",
+    "keys": [
+     [
+      "Ctrl",
+      "Shift",
+      "PageUp"
+     ]
+    ],
+    "importance": "advanced",
+    "source": "https://raw.githubusercontent.com/microsoft/terminal/main/src/cascadia/TerminalSettingsModel/defaults.json (HEAD 296816d52f92)"
+   }
+  ]
+ },
+ {
+  "id": "vim-motions",
+  "title": "Neovim: motions and edits (sequences)",
+  "app": "Neovim",
+  "os": "any",
+  "items": [
+   {
+    "action": "Word forward",
+    "keys": [
+     [
+      "w"
+     ]
+    ],
+    "importance": "core",
+    "source": "https://raw.githubusercontent.com/neovim/neovim/master/runtime/doc/quickref.txt (HEAD 45a6de49c079)"
+   },
+   {
+    "action": "Word back",
+    "keys": [
+     [
+      "b"
+     ]
+    ],
+    "importance": "core",
+    "source": "https://raw.githubusercontent.com/neovim/neovim/master/runtime/doc/quickref.txt (HEAD 45a6de49c079)"
+   },
+   {
+    "action": "End of word",
+    "keys": [
+     [
+      "e"
+     ]
+    ],
+    "importance": "core",
+    "source": "https://raw.githubusercontent.com/neovim/neovim/master/runtime/doc/quickref.txt (HEAD 45a6de49c079)"
+   },
+   {
+    "action": "First non-blank",
+    "keys": [
+     [
+      "^"
+     ]
+    ],
+    "importance": "core",
+    "source": "https://raw.githubusercontent.com/neovim/neovim/master/runtime/doc/quickref.txt (HEAD 45a6de49c079)"
+   },
+   {
+    "action": "Line start",
+    "keys": [
+     [
+      "0"
+     ]
+    ],
+    "importance": "useful",
+    "source": "https://raw.githubusercontent.com/neovim/neovim/master/runtime/doc/quickref.txt (HEAD 45a6de49c079)"
+   },
+   {
+    "action": "Line end",
+    "keys": [
+     [
+      "$"
+     ]
+    ],
+    "importance": "core",
+    "source": "https://raw.githubusercontent.com/neovim/neovim/master/runtime/doc/quickref.txt (HEAD 45a6de49c079)"
+   },
+   {
+    "action": "File top",
+    "keys": [
+     [
+      "g"
+     ],
+     [
+      "g"
+     ]
+    ],
+    "importance": "core",
+    "source": "https://raw.githubusercontent.com/neovim/neovim/master/runtime/doc/quickref.txt (HEAD 45a6de49c079)"
+   },
+   {
+    "action": "File bottom",
+    "keys": [
+     [
+      "G"
+     ]
+    ],
+    "importance": "core",
+    "source": "https://raw.githubusercontent.com/neovim/neovim/master/runtime/doc/quickref.txt (HEAD 45a6de49c079)"
+   },
+   {
+    "action": "Find char right",
+    "keys": [
+     [
+      "f"
+     ],
+     [
+      "x"
+     ]
+    ],
+    "importance": "core",
+    "source": "https://raw.githubusercontent.com/neovim/neovim/master/runtime/doc/quickref.txt (HEAD 45a6de49c079)"
+   },
+   {
+    "action": "Till char right",
+    "keys": [
+     [
+      "t"
+     ],
+     [
+      "x"
+     ]
+    ],
+    "importance": "useful",
+    "source": "https://raw.githubusercontent.com/neovim/neovim/master/runtime/doc/quickref.txt (HEAD 45a6de49c079)"
+   },
+   {
+    "action": "Matching bracket",
+    "keys": [
+     [
+      "%"
+     ]
+    ],
+    "importance": "core",
+    "source": "https://raw.githubusercontent.com/neovim/neovim/master/runtime/doc/quickref.txt (HEAD 45a6de49c079)"
+   },
+   {
+    "action": "Half page down",
+    "keys": [
+     [
+      "Ctrl",
+      "D"
+     ]
+    ],
+    "importance": "core",
+    "source": "https://raw.githubusercontent.com/neovim/neovim/master/runtime/doc/quickref.txt (HEAD 45a6de49c079)"
+   },
+   {
+    "action": "Half page up",
+    "keys": [
+     [
+      "Ctrl",
+      "U"
+     ]
+    ],
+    "importance": "core",
+    "source": "https://raw.githubusercontent.com/neovim/neovim/master/runtime/doc/quickref.txt (HEAD 45a6de49c079)"
+   },
+   {
+    "action": "Jump back",
+    "keys": [
+     [
+      "Ctrl",
+      "O"
+     ]
+    ],
+    "importance": "useful",
+    "source": "https://raw.githubusercontent.com/neovim/neovim/master/runtime/doc/quickref.txt (HEAD 45a6de49c079)"
+   },
+   {
+    "action": "Next search match",
+    "keys": [
+     [
+      "n"
+     ]
+    ],
+    "importance": "core",
+    "source": "https://raw.githubusercontent.com/neovim/neovim/master/runtime/doc/quickref.txt (HEAD 45a6de49c079)"
+   },
+   {
+    "action": "Change inner word",
+    "keys": [
+     [
+      "c"
+     ],
+     [
+      "i"
+     ],
+     [
+      "w"
+     ]
+    ],
+    "importance": "core",
+    "source": "UNVERIFIED (memory)"
+   },
+   {
+    "action": "Change inside parens",
+    "keys": [
+     [
+      "c"
+     ],
+     [
+      "i"
+     ],
+     [
+      "("
+     ]
+    ],
+    "importance": "core",
+    "source": "UNVERIFIED (memory)"
+   },
+   {
+    "action": "Delete line",
+    "keys": [
+     [
+      "d"
+     ],
+     [
+      "d"
+     ]
+    ],
+    "importance": "core",
+    "source": "https://raw.githubusercontent.com/neovim/neovim/master/runtime/doc/quickref.txt (HEAD 45a6de49c079)"
+   },
+   {
+    "action": "Yank line",
+    "keys": [
+     [
+      "y"
+     ],
+     [
+      "y"
+     ]
+    ],
+    "importance": "core",
+    "source": "https://raw.githubusercontent.com/neovim/neovim/master/runtime/doc/quickref.txt (HEAD 45a6de49c079)"
+   },
+   {
+    "action": "Repeat change",
+    "keys": [
+     [
+      "."
+     ]
+    ],
+    "importance": "core",
+    "source": "https://raw.githubusercontent.com/neovim/neovim/master/runtime/doc/quickref.txt (HEAD 45a6de49c079)"
+   }
+  ]
+ },
+ {
+  "id": "vim-insert-undo",
+  "title": "Neovim: enter insert, undo, put",
+  "app": "Neovim",
+  "os": "any",
+  "items": [
+   {
+    "action": "Append at line end",
+    "keys": [
+     [
+      "A"
+     ]
+    ],
+    "importance": "core",
+    "source": "https://raw.githubusercontent.com/neovim/neovim/master/runtime/doc/quickref.txt (HEAD 45a6de49c079)"
+   },
+   {
+    "action": "Insert at first non-blank",
+    "keys": [
+     [
+      "I"
+     ]
+    ],
+    "importance": "core",
+    "source": "https://raw.githubusercontent.com/neovim/neovim/master/runtime/doc/quickref.txt (HEAD 45a6de49c079)"
+   },
+   {
+    "action": "Open line below",
+    "keys": [
+     [
+      "o"
+     ]
+    ],
+    "importance": "core",
+    "source": "https://raw.githubusercontent.com/neovim/neovim/master/runtime/doc/quickref.txt (HEAD 45a6de49c079)"
+   },
+   {
+    "action": "Open line above",
+    "keys": [
+     [
+      "O"
+     ]
+    ],
+    "importance": "core",
+    "source": "https://raw.githubusercontent.com/neovim/neovim/master/runtime/doc/quickref.txt (HEAD 45a6de49c079)"
+   },
+   {
+    "action": "Delete char",
+    "keys": [
+     [
+      "x"
+     ]
+    ],
+    "importance": "useful",
+    "source": "https://raw.githubusercontent.com/neovim/neovim/master/runtime/doc/quickref.txt (HEAD 45a6de49c079)"
+   },
+   {
+    "action": "Put after",
+    "keys": [
+     [
+      "p"
+     ]
+    ],
+    "importance": "core",
+    "source": "https://raw.githubusercontent.com/neovim/neovim/master/runtime/doc/quickref.txt (HEAD 45a6de49c079)"
+   },
+   {
+    "action": "Undo",
+    "keys": [
+     [
+      "u"
+     ]
+    ],
+    "importance": "core",
+    "source": "https://raw.githubusercontent.com/neovim/neovim/master/runtime/doc/quickref.txt (HEAD 45a6de49c079)"
+   },
+   {
+    "action": "Redo",
+    "keys": [
+     [
+      "Ctrl",
+      "R"
+     ]
+    ],
+    "importance": "core",
+    "source": "https://raw.githubusercontent.com/neovim/neovim/master/runtime/doc/quickref.txt (HEAD 45a6de49c079)"
+   },
+   {
+    "action": "Indent line",
+    "keys": [
+     [
+      ">"
+     ],
+     [
+      ">"
+     ]
+    ],
+    "importance": "useful",
+    "source": "https://raw.githubusercontent.com/neovim/neovim/master/runtime/doc/quickref.txt (HEAD 45a6de49c079)"
+   },
+   {
+    "action": "Leave insert mode",
+    "keys": [
+     [
+      "Escape"
+     ]
+    ],
+    "importance": "core",
+    "source": "UNVERIFIED (memory)"
+   }
+  ]
+ },
+ {
+  "id": "lazyvim-leader",
+  "title": "LazyVim: leader (Space) bindings",
+  "app": "Neovim/LazyVim",
+  "os": "any",
+  "items": [
+   {
+    "action": "Find files (root)",
+    "keys": [
+     [
+      "Space"
+     ],
+     [
+      "Space"
+     ]
+    ],
+    "importance": "core",
+    "source": "https://www.lazyvim.org/keymaps"
+   },
+   {
+    "action": "Grep (root)",
+    "keys": [
+     [
+      "Space"
+     ],
+     [
+      "/"
+     ]
+    ],
+    "importance": "core",
+    "source": "https://www.lazyvim.org/keymaps"
+   },
+   {
+    "action": "Buffers",
+    "keys": [
+     [
+      "Space"
+     ],
+     [
+      ","
+     ]
+    ],
+    "importance": "core",
+    "source": "https://www.lazyvim.org/keymaps"
+   },
+   {
+    "action": "Explorer",
+    "keys": [
+     [
+      "Space"
+     ],
+     [
+      "e"
+     ]
+    ],
+    "importance": "core",
+    "source": "https://www.lazyvim.org/keymaps"
+   },
+   {
+    "action": "Recent files",
+    "keys": [
+     [
+      "Space"
+     ],
+     [
+      "f"
+     ],
+     [
+      "r"
+     ]
+    ],
+    "importance": "useful",
+    "source": "https://www.lazyvim.org/keymaps"
+   },
+   {
+    "action": "Code action",
+    "keys": [
+     [
+      "Space"
+     ],
+     [
+      "c"
+     ],
+     [
+      "a"
+     ]
+    ],
+    "importance": "core",
+    "source": "https://www.lazyvim.org/keymaps"
+   },
+   {
+    "action": "Rename symbol",
+    "keys": [
+     [
+      "Space"
+     ],
+     [
+      "c"
+     ],
+     [
+      "r"
+     ]
+    ],
+    "importance": "core",
+    "source": "https://www.lazyvim.org/keymaps"
+   },
+   {
+    "action": "Format",
+    "keys": [
+     [
+      "Space"
+     ],
+     [
+      "c"
+     ],
+     [
+      "f"
+     ]
+    ],
+    "importance": "useful",
+    "source": "https://www.lazyvim.org/keymaps"
+   },
+   {
+    "action": "Line diagnostics",
+    "keys": [
+     [
+      "Space"
+     ],
+     [
+      "c"
+     ],
+     [
+      "d"
+     ]
+    ],
+    "importance": "useful",
+    "source": "https://raw.githubusercontent.com/LazyVim/LazyVim/main/lua/lazyvim/config/keymaps.lua (HEAD e2208579f588, v16.0.3)"
+   },
+   {
+    "action": "Lazygit",
+    "keys": [
+     [
+      "Space"
+     ],
+     [
+      "g"
+     ],
+     [
+      "g"
+     ]
+    ],
+    "importance": "useful",
+    "source": "https://raw.githubusercontent.com/LazyVim/LazyVim/main/lua/lazyvim/config/keymaps.lua (HEAD e2208579f588, v16.0.3)"
+   },
+   {
+    "action": "Split below",
+    "keys": [
+     [
+      "Space"
+     ],
+     [
+      "-"
+     ]
+    ],
+    "importance": "useful",
+    "source": "https://raw.githubusercontent.com/LazyVim/LazyVim/main/lua/lazyvim/config/keymaps.lua (HEAD e2208579f588, v16.0.3)"
+   },
+   {
+    "action": "Split right",
+    "keys": [
+     [
+      "Space"
+     ],
+     [
+      "|"
+     ]
+    ],
+    "importance": "useful",
+    "source": "https://raw.githubusercontent.com/LazyVim/LazyVim/main/lua/lazyvim/config/keymaps.lua (HEAD e2208579f588, v16.0.3)"
+   },
+   {
+    "action": "Delete buffer",
+    "keys": [
+     [
+      "Space"
+     ],
+     [
+      "b"
+     ],
+     [
+      "d"
+     ]
+    ],
+    "importance": "useful",
+    "source": "https://www.lazyvim.org/keymaps"
+   },
+   {
+    "action": "Diagnostics list (Trouble)",
+    "keys": [
+     [
+      "Space"
+     ],
+     [
+      "x"
+     ],
+     [
+      "x"
+     ]
+    ],
+    "importance": "useful",
+    "source": "https://www.lazyvim.org/keymaps"
+   },
+   {
+    "action": "Search keymaps",
+    "keys": [
+     [
+      "Space"
+     ],
+     [
+      "s"
+     ],
+     [
+      "k"
+     ]
+    ],
+    "importance": "useful",
+    "source": "https://www.lazyvim.org/keymaps"
+   },
+   {
+    "action": "Quit all",
+    "keys": [
+     [
+      "Space"
+     ],
+     [
+      "q"
+     ],
+     [
+      "q"
+     ]
+    ],
+    "importance": "useful",
+    "source": "https://raw.githubusercontent.com/LazyVim/LazyVim/main/lua/lazyvim/config/keymaps.lua (HEAD e2208579f588, v16.0.3)"
+   }
+  ]
+ },
+ {
+  "id": "lazyvim-direct",
+  "title": "LazyVim: non-leader bindings",
+  "app": "Neovim/LazyVim",
+  "os": "any",
+  "items": [
+   {
+    "action": "Window left/down/up/right",
+    "keys": [
+     [
+      "Ctrl",
+      "H"
+     ]
+    ],
+    "importance": "core",
+    "source": "https://raw.githubusercontent.com/LazyVim/LazyVim/main/lua/lazyvim/config/keymaps.lua (HEAD e2208579f588, v16.0.3)"
+   },
+   {
+    "action": "Previous buffer",
+    "keys": [
+     [
+      "Shift",
+      "H"
+     ]
+    ],
+    "importance": "core",
+    "source": "https://raw.githubusercontent.com/LazyVim/LazyVim/main/lua/lazyvim/config/keymaps.lua (HEAD e2208579f588, v16.0.3)"
+   },
+   {
+    "action": "Next buffer",
+    "keys": [
+     [
+      "Shift",
+      "L"
+     ]
+    ],
+    "importance": "core",
+    "source": "https://raw.githubusercontent.com/LazyVim/LazyVim/main/lua/lazyvim/config/keymaps.lua (HEAD e2208579f588, v16.0.3)"
+   },
+   {
+    "action": "Move line down",
+    "keys": [
+     [
+      "Alt",
+      "J"
+     ]
+    ],
+    "importance": "useful",
+    "source": "https://raw.githubusercontent.com/LazyVim/LazyVim/main/lua/lazyvim/config/keymaps.lua (HEAD e2208579f588, v16.0.3)"
+   },
+   {
+    "action": "Save",
+    "keys": [
+     [
+      "Ctrl",
+      "S"
+     ]
+    ],
+    "importance": "core",
+    "source": "https://raw.githubusercontent.com/LazyVim/LazyVim/main/lua/lazyvim/config/keymaps.lua (HEAD e2208579f588, v16.0.3)"
+   },
+   {
+    "action": "Go to definition",
+    "keys": [
+     [
+      "g"
+     ],
+     [
+      "d"
+     ]
+    ],
+    "importance": "core",
+    "source": "https://www.lazyvim.org/keymaps"
+   },
+   {
+    "action": "References",
+    "keys": [
+     [
+      "g"
+     ],
+     [
+      "r"
+     ]
+    ],
+    "importance": "core",
+    "source": "https://www.lazyvim.org/keymaps"
+   },
+   {
+    "action": "Hover docs",
+    "keys": [
+     [
+      "K"
+     ]
+    ],
+    "importance": "core",
+    "source": "https://www.lazyvim.org/keymaps"
+   },
+   {
+    "action": "Next diagnostic",
+    "keys": [
+     [
+      "]"
+     ],
+     [
+      "d"
+     ]
+    ],
+    "importance": "useful",
+    "source": "https://raw.githubusercontent.com/LazyVim/LazyVim/main/lua/lazyvim/config/keymaps.lua (HEAD e2208579f588, v16.0.3)"
+   },
+   {
+    "action": "Next error",
+    "keys": [
+     [
+      "]"
+     ],
+     [
+      "e"
+     ]
+    ],
+    "importance": "useful",
+    "source": "https://raw.githubusercontent.com/LazyVim/LazyVim/main/lua/lazyvim/config/keymaps.lua (HEAD e2208579f588, v16.0.3)"
+   },
+   {
+    "action": "Flash jump",
+    "keys": [
+     [
+      "s"
+     ]
+    ],
+    "importance": "useful",
+    "source": "https://www.lazyvim.org/keymaps"
+   },
+   {
+    "action": "Toggle terminal",
+    "keys": [
+     [
+      "Ctrl",
+      "/"
+     ]
+    ],
+    "importance": "core",
+    "source": "https://raw.githubusercontent.com/LazyVim/LazyVim/main/lua/lazyvim/config/keymaps.lua (HEAD e2208579f588, v16.0.3)"
+   }
+  ]
+ },
+ {
+  "id": "jupyter-command",
+  "title": "JupyterLab: command mode (sequences of plain keys)",
+  "app": "JupyterLab",
+  "os": "any",
+  "items": [
+   {
+    "action": "Enter command mode",
+    "keys": [
+     [
+      "Escape"
+     ]
+    ],
+    "importance": "core",
+    "source": "https://raw.githubusercontent.com/jupyterlab/jupyterlab/main/packages/notebook-extension/schema/tracker.json (HEAD 9007ee13c20c)"
+   },
+   {
+    "action": "Enter edit mode",
+    "keys": [
+     [
+      "Enter"
+     ]
+    ],
+    "importance": "core",
+    "source": "https://raw.githubusercontent.com/jupyterlab/jupyterlab/main/packages/notebook-extension/schema/tracker.json (HEAD 9007ee13c20c)"
+   },
+   {
+    "action": "Insert cell above",
+    "keys": [
+     [
+      "A"
+     ]
+    ],
+    "importance": "core",
+    "source": "https://raw.githubusercontent.com/jupyterlab/jupyterlab/main/packages/notebook-extension/schema/tracker.json (HEAD 9007ee13c20c)"
+   },
+   {
+    "action": "Insert cell below",
+    "keys": [
+     [
+      "B"
+     ]
+    ],
+    "importance": "core",
+    "source": "https://raw.githubusercontent.com/jupyterlab/jupyterlab/main/packages/notebook-extension/schema/tracker.json (HEAD 9007ee13c20c)"
+   },
+   {
+    "action": "Delete cell",
+    "keys": [
+     [
+      "D"
+     ],
+     [
+      "D"
+     ]
+    ],
+    "importance": "core",
+    "source": "https://raw.githubusercontent.com/jupyterlab/jupyterlab/main/packages/notebook-extension/schema/tracker.json (HEAD 9007ee13c20c)"
+   },
+   {
+    "action": "Copy cell",
+    "keys": [
+     [
+      "C"
+     ]
+    ],
+    "importance": "useful",
+    "source": "https://raw.githubusercontent.com/jupyterlab/jupyterlab/main/packages/notebook-extension/schema/tracker.json (HEAD 9007ee13c20c)"
+   },
+   {
+    "action": "Cut cell",
+    "keys": [
+     [
+      "X"
+     ]
+    ],
+    "importance": "useful",
+    "source": "https://raw.githubusercontent.com/jupyterlab/jupyterlab/main/packages/notebook-extension/schema/tracker.json (HEAD 9007ee13c20c)"
+   },
+   {
+    "action": "Paste cell below",
+    "keys": [
+     [
+      "V"
+     ]
+    ],
+    "importance": "useful",
+    "source": "https://raw.githubusercontent.com/jupyterlab/jupyterlab/main/packages/notebook-extension/schema/tracker.json (HEAD 9007ee13c20c)"
+   },
+   {
+    "action": "Undo cell action",
+    "keys": [
+     [
+      "Z"
+     ]
+    ],
+    "importance": "useful",
+    "source": "https://raw.githubusercontent.com/jupyterlab/jupyterlab/main/packages/notebook-extension/schema/tracker.json (HEAD 9007ee13c20c)"
+   },
+   {
+    "action": "To code",
+    "keys": [
+     [
+      "Y"
+     ]
+    ],
+    "importance": "core",
+    "source": "https://raw.githubusercontent.com/jupyterlab/jupyterlab/main/packages/notebook-extension/schema/tracker.json (HEAD 9007ee13c20c)"
+   },
+   {
+    "action": "To markdown",
+    "keys": [
+     [
+      "M"
+     ]
+    ],
+    "importance": "core",
+    "source": "https://raw.githubusercontent.com/jupyterlab/jupyterlab/main/packages/notebook-extension/schema/tracker.json (HEAD 9007ee13c20c)"
+   },
+   {
+    "action": "Cell up/down",
+    "keys": [
+     [
+      "K"
+     ]
+    ],
+    "importance": "useful",
+    "source": "https://raw.githubusercontent.com/jupyterlab/jupyterlab/main/packages/notebook-extension/schema/tracker.json (HEAD 9007ee13c20c)"
+   },
+   {
+    "action": "Merge selected cells",
+    "keys": [
+     [
+      "Shift",
+      "M"
+     ]
+    ],
+    "importance": "advanced",
+    "source": "https://raw.githubusercontent.com/jupyterlab/jupyterlab/main/packages/notebook-extension/schema/tracker.json (HEAD 9007ee13c20c)"
+   },
+   {
+    "action": "Move cell up",
+    "keys": [
+     [
+      "Ctrl",
+      "Shift",
+      "Up"
+     ]
+    ],
+    "importance": "advanced",
+    "source": "https://raw.githubusercontent.com/jupyterlab/jupyterlab/main/packages/notebook-extension/schema/tracker.json (HEAD 9007ee13c20c)"
+   },
+   {
+    "action": "Interrupt kernel",
+    "keys": [
+     [
+      "I"
+     ],
+     [
+      "I"
+     ]
+    ],
+    "importance": "core",
+    "source": "UNVERIFIED (memory)"
+   },
+   {
+    "action": "Restart kernel",
+    "keys": [
+     [
+      "0"
+     ],
+     [
+      "0"
+     ]
+    ],
+    "importance": "useful",
+    "source": "UNVERIFIED (memory)"
+   }
+  ]
+ },
+ {
+  "id": "jupyter-edit",
+  "title": "JupyterLab: edit mode and run",
+  "app": "JupyterLab",
+  "os": "any",
+  "items": [
+   {
+    "action": "Run cell, select next",
+    "keys": [
+     [
+      "Shift",
+      "Enter"
+     ]
+    ],
+    "importance": "core",
+    "source": "https://raw.githubusercontent.com/jupyterlab/jupyterlab/main/packages/notebook-extension/schema/tracker.json (HEAD 9007ee13c20c)"
+   },
+   {
+    "action": "Run cell in place",
+    "keys": [
+     [
+      "Ctrl",
+      "Enter"
+     ]
+    ],
+    "importance": "core",
+    "source": "https://raw.githubusercontent.com/jupyterlab/jupyterlab/main/packages/notebook-extension/schema/tracker.json (HEAD 9007ee13c20c)"
+   },
+   {
+    "action": "Run cell, insert below",
+    "keys": [
+     [
+      "Alt",
+      "Enter"
+     ]
+    ],
+    "importance": "core",
+    "source": "https://raw.githubusercontent.com/jupyterlab/jupyterlab/main/packages/notebook-extension/schema/tracker.json (HEAD 9007ee13c20c)"
+   },
+   {
+    "action": "Split cell at cursor",
+    "keys": [
+     [
+      "Ctrl",
+      "Shift",
+      "-"
+     ]
+    ],
+    "importance": "useful",
+    "source": "https://raw.githubusercontent.com/jupyterlab/jupyterlab/main/packages/notebook-extension/schema/tracker.json (HEAD 9007ee13c20c)"
+   },
+   {
+    "action": "Command mode (alt)",
+    "keys": [
+     [
+      "Ctrl",
+      "M"
+     ]
+    ],
+    "importance": "useful",
+    "source": "https://raw.githubusercontent.com/jupyterlab/jupyterlab/main/packages/notebook-extension/schema/tracker.json (HEAD 9007ee13c20c)"
+   },
+   {
+    "action": "Command palette",
+    "keys": [
+     [
+      "Ctrl",
+      "Shift",
+      "C"
+     ]
+    ],
+    "importance": "useful",
+    "source": "https://raw.githubusercontent.com/jupyterlab/jupyterlab/main/packages/apputils-extension/schema/palette.json"
+   },
+   {
+    "action": "Save",
+    "keys": [
+     [
+      "Ctrl",
+      "S"
+     ]
+    ],
+    "importance": "core",
+    "source": "UNVERIFIED (memory)"
+   },
+   {
+    "action": "Select all cells (command mode)",
+    "keys": [
+     [
+      "Ctrl",
+      "A"
+     ]
+    ],
+    "importance": "advanced",
+    "source": "https://raw.githubusercontent.com/jupyterlab/jupyterlab/main/packages/notebook-extension/schema/tracker.json (HEAD 9007ee13c20c)"
+   }
+  ]
+ },
+ {
+  "id": "excel-nav",
+  "title": "Excel (Windows): navigation and selection",
+  "app": "Excel",
+  "os": "windows",
+  "items": [
+   {
+    "action": "Edge of data region",
+    "keys": [
+     [
+      "Ctrl",
+      "Down"
+     ]
+    ],
+    "importance": "core",
+    "source": "https://support.microsoft.com/en-us/office/keyboard-shortcuts-in-excel-1798d9d5-842a-42b8-9c99-9b7213f0040f"
+   },
+   {
+    "action": "Extend selection to edge",
+    "keys": [
+     [
+      "Ctrl",
+      "Shift",
+      "Down"
+     ]
+    ],
+    "importance": "core",
+    "source": "https://support.microsoft.com/en-us/office/keyboard-shortcuts-in-excel-1798d9d5-842a-42b8-9c99-9b7213f0040f"
+   },
+   {
+    "action": "Top of sheet",
+    "keys": [
+     [
+      "Ctrl",
+      "Home"
+     ]
+    ],
+    "importance": "core",
+    "source": "https://support.microsoft.com/en-us/office/keyboard-shortcuts-in-excel-1798d9d5-842a-42b8-9c99-9b7213f0040f"
+   },
+   {
+    "action": "Last used cell",
+    "keys": [
+     [
+      "Ctrl",
+      "End"
+     ]
+    ],
+    "importance": "core",
+    "source": "https://support.microsoft.com/en-us/office/keyboard-shortcuts-in-excel-1798d9d5-842a-42b8-9c99-9b7213f0040f"
+   },
+   {
+    "action": "Next sheet",
+    "keys": [
+     [
+      "Ctrl",
+      "PageDown"
+     ]
+    ],
+    "importance": "core",
+    "source": "https://support.microsoft.com/en-us/office/keyboard-shortcuts-in-excel-1798d9d5-842a-42b8-9c99-9b7213f0040f"
+   },
+   {
+    "action": "Previous sheet",
+    "keys": [
+     [
+      "Ctrl",
+      "PageUp"
+     ]
+    ],
+    "importance": "core",
+    "source": "https://support.microsoft.com/en-us/office/keyboard-shortcuts-in-excel-1798d9d5-842a-42b8-9c99-9b7213f0040f"
+   },
+   {
+    "action": "Select column",
+    "keys": [
+     [
+      "Ctrl",
+      "Space"
+     ]
+    ],
+    "importance": "core",
+    "source": "https://support.microsoft.com/en-us/office/keyboard-shortcuts-in-excel-1798d9d5-842a-42b8-9c99-9b7213f0040f"
+   },
+   {
+    "action": "Select row",
+    "keys": [
+     [
+      "Shift",
+      "Space"
+     ]
+    ],
+    "importance": "core",
+    "source": "https://support.microsoft.com/en-us/office/keyboard-shortcuts-in-excel-1798d9d5-842a-42b8-9c99-9b7213f0040f"
+   },
+   {
+    "action": "Select current region / all",
+    "keys": [
+     [
+      "Ctrl",
+      "A"
+     ]
+    ],
+    "importance": "core",
+    "source": "https://support.microsoft.com/en-us/office/keyboard-shortcuts-in-excel-1798d9d5-842a-42b8-9c99-9b7213f0040f"
+   },
+   {
+    "action": "Go To",
+    "keys": [
+     [
+      "F5"
+     ]
+    ],
+    "importance": "useful",
+    "source": "https://support.microsoft.com/en-us/office/keyboard-shortcuts-in-excel-1798d9d5-842a-42b8-9c99-9b7213f0040f"
+   },
+   {
+    "action": "Extend mode",
+    "keys": [
+     [
+      "F8"
+     ]
+    ],
+    "importance": "advanced",
+    "source": "https://support.microsoft.com/en-us/office/keyboard-shortcuts-in-excel-1798d9d5-842a-42b8-9c99-9b7213f0040f"
+   },
+   {
+    "action": "Screen right",
+    "keys": [
+     [
+      "Alt",
+      "PageDown"
+     ]
+    ],
+    "importance": "advanced",
+    "source": "https://support.microsoft.com/en-us/office/keyboard-shortcuts-in-excel-1798d9d5-842a-42b8-9c99-9b7213f0040f"
+   },
+   {
+    "action": "Filter dropdown on header",
+    "keys": [
+     [
+      "Alt",
+      "Down"
+     ]
+    ],
+    "importance": "useful",
+    "source": "https://support.microsoft.com/en-us/office/keyboard-shortcuts-in-excel-1798d9d5-842a-42b8-9c99-9b7213f0040f"
+   }
+  ]
+ },
+ {
+  "id": "excel-edit",
+  "title": "Excel (Windows): editing and formulas",
+  "app": "Excel",
+  "os": "windows",
+  "items": [
+   {
+    "action": "Edit cell",
+    "keys": [
+     [
+      "F2"
+     ]
+    ],
+    "importance": "core",
+    "source": "https://support.microsoft.com/en-us/office/keyboard-shortcuts-in-excel-1798d9d5-842a-42b8-9c99-9b7213f0040f"
+   },
+   {
+    "action": "Cycle absolute/relative ref",
+    "keys": [
+     [
+      "F4"
+     ]
+    ],
+    "importance": "core",
+    "source": "https://support.microsoft.com/en-us/office/keyboard-shortcuts-in-excel-1798d9d5-842a-42b8-9c99-9b7213f0040f"
+   },
+   {
+    "action": "AutoSum",
+    "keys": [
+     [
+      "Alt",
+      "="
+     ]
+    ],
+    "importance": "core",
+    "source": "https://support.microsoft.com/en-us/office/keyboard-shortcuts-in-excel-1798d9d5-842a-42b8-9c99-9b7213f0040f"
+   },
+   {
+    "action": "Fill down",
+    "keys": [
+     [
+      "Ctrl",
+      "D"
+     ]
+    ],
+    "importance": "core",
+    "source": "https://support.microsoft.com/en-us/office/keyboard-shortcuts-in-excel-1798d9d5-842a-42b8-9c99-9b7213f0040f"
+   },
+   {
+    "action": "Fill selection with entry",
+    "keys": [
+     [
+      "Ctrl",
+      "Enter"
+     ]
+    ],
+    "importance": "core",
+    "source": "https://support.microsoft.com/en-us/office/keyboard-shortcuts-in-excel-1798d9d5-842a-42b8-9c99-9b7213f0040f"
+   },
+   {
+    "action": "New line in cell",
+    "keys": [
+     [
+      "Alt",
+      "Enter"
+     ]
+    ],
+    "importance": "useful",
+    "source": "https://support.microsoft.com/en-us/office/keyboard-shortcuts-in-excel-1798d9d5-842a-42b8-9c99-9b7213f0040f"
+   },
+   {
+    "action": "Paste Special",
+    "keys": [
+     [
+      "Ctrl",
+      "Alt",
+      "V"
+     ]
+    ],
+    "importance": "core",
+    "source": "https://support.microsoft.com/en-us/office/keyboard-shortcuts-in-excel-1798d9d5-842a-42b8-9c99-9b7213f0040f"
+   },
+   {
+    "action": "Format Cells",
+    "keys": [
+     [
+      "Ctrl",
+      "1"
+     ]
+    ],
+    "importance": "core",
+    "source": "https://support.microsoft.com/en-us/office/keyboard-shortcuts-in-excel-1798d9d5-842a-42b8-9c99-9b7213f0040f"
+   },
+   {
+    "action": "Create table",
+    "keys": [
+     [
+      "Ctrl",
+      "T"
+     ]
+    ],
+    "importance": "core",
+    "source": "https://support.microsoft.com/en-us/office/keyboard-shortcuts-in-excel-1798d9d5-842a-42b8-9c99-9b7213f0040f"
+   },
+   {
+    "action": "Show formulas",
+    "keys": [
+     [
+      "Ctrl",
+      "`"
+     ]
+    ],
+    "importance": "useful",
+    "source": "https://support.microsoft.com/en-us/office/keyboard-shortcuts-in-excel-1798d9d5-842a-42b8-9c99-9b7213f0040f"
+   },
+   {
+    "action": "Insert date",
+    "keys": [
+     [
+      "Ctrl",
+      ";"
+     ]
+    ],
+    "importance": "useful",
+    "source": "https://support.microsoft.com/en-us/office/keyboard-shortcuts-in-excel-1798d9d5-842a-42b8-9c99-9b7213f0040f"
+   },
+   {
+    "action": "Insert cells dialog",
+    "keys": [
+     [
+      "Ctrl",
+      "Shift",
+      "Plus"
+     ]
+    ],
+    "importance": "useful",
+    "source": "https://support.microsoft.com/en-us/office/keyboard-shortcuts-in-excel-1798d9d5-842a-42b8-9c99-9b7213f0040f"
+   },
+   {
+    "action": "Delete cells dialog",
+    "keys": [
+     [
+      "Ctrl",
+      "-"
+     ]
+    ],
+    "importance": "useful",
+    "source": "https://support.microsoft.com/en-us/office/keyboard-shortcuts-in-excel-1798d9d5-842a-42b8-9c99-9b7213f0040f"
+   },
+   {
+    "action": "Percent format",
+    "keys": [
+     [
+      "Ctrl",
+      "Shift",
+      "%"
+     ]
+    ],
+    "importance": "useful",
+    "source": "https://support.microsoft.com/en-us/office/keyboard-shortcuts-in-excel-1798d9d5-842a-42b8-9c99-9b7213f0040f"
+   },
+   {
+    "action": "Flash Fill",
+    "keys": [
+     [
+      "Ctrl",
+      "E"
+     ]
+    ],
+    "importance": "useful",
+    "source": "https://support.microsoft.com/en-us/office/keyboard-shortcuts-in-excel-1798d9d5-842a-42b8-9c99-9b7213f0040f"
+   },
+   {
+    "action": "Recalculate",
+    "keys": [
+     [
+      "F9"
+     ]
+    ],
+    "importance": "advanced",
+    "source": "https://support.microsoft.com/en-us/office/keyboard-shortcuts-in-excel-1798d9d5-842a-42b8-9c99-9b7213f0040f"
+   },
+   {
+    "action": "Embedded chart",
+    "keys": [
+     [
+      "Alt",
+      "F1"
+     ]
+    ],
+    "importance": "advanced",
+    "source": "https://support.microsoft.com/en-us/office/keyboard-shortcuts-in-excel-1798d9d5-842a-42b8-9c99-9b7213f0040f"
+   },
+   {
+    "action": "Toggle filter",
+    "keys": [
+     [
+      "Ctrl",
+      "Shift",
+      "L"
+     ]
+    ],
+    "importance": "core",
+    "source": "UNVERIFIED (memory)"
+   }
+  ]
+ },
+ {
+  "id": "excel-ribbon",
+  "title": "Excel (Windows): Alt ribbon sequences",
+  "app": "Excel",
+  "os": "windows",
+  "items": [
+   {
+    "action": "Home tab",
+    "keys": [
+     [
+      "Alt"
+     ],
+     [
+      "H"
+     ]
+    ],
+    "importance": "core",
+    "source": "https://support.microsoft.com/en-us/office/keyboard-shortcuts-in-excel-1798d9d5-842a-42b8-9c99-9b7213f0040f"
+   },
+   {
+    "action": "Fill color",
+    "keys": [
+     [
+      "Alt"
+     ],
+     [
+      "H"
+     ],
+     [
+      "H"
+     ]
+    ],
+    "importance": "useful",
+    "source": "https://support.microsoft.com/en-us/office/keyboard-shortcuts-in-excel-1798d9d5-842a-42b8-9c99-9b7213f0040f"
+   },
+   {
+    "action": "Center align",
+    "keys": [
+     [
+      "Alt"
+     ],
+     [
+      "H"
+     ],
+     [
+      "A"
+     ],
+     [
+      "C"
+     ]
+    ],
+    "importance": "useful",
+    "source": "https://support.microsoft.com/en-us/office/keyboard-shortcuts-in-excel-1798d9d5-842a-42b8-9c99-9b7213f0040f"
+   },
+   {
+    "action": "Borders",
+    "keys": [
+     [
+      "Alt"
+     ],
+     [
+      "H"
+     ],
+     [
+      "B"
+     ]
+    ],
+    "importance": "useful",
+    "source": "https://support.microsoft.com/en-us/office/keyboard-shortcuts-in-excel-1798d9d5-842a-42b8-9c99-9b7213f0040f"
+   },
+   {
+    "action": "Delete column",
+    "keys": [
+     [
+      "Alt"
+     ],
+     [
+      "H"
+     ],
+     [
+      "D"
+     ],
+     [
+      "C"
+     ]
+    ],
+    "importance": "useful",
+    "source": "https://support.microsoft.com/en-us/office/keyboard-shortcuts-in-excel-1798d9d5-842a-42b8-9c99-9b7213f0040f"
+   },
+   {
+    "action": "Insert tab",
+    "keys": [
+     [
+      "Alt"
+     ],
+     [
+      "N"
+     ]
+    ],
+    "importance": "useful",
+    "source": "https://support.microsoft.com/en-us/office/keyboard-shortcuts-in-excel-1798d9d5-842a-42b8-9c99-9b7213f0040f"
+   },
+   {
+    "action": "Data tab",
+    "keys": [
+     [
+      "Alt"
+     ],
+     [
+      "A"
+     ]
+    ],
+    "importance": "useful",
+    "source": "https://support.microsoft.com/en-us/office/keyboard-shortcuts-in-excel-1798d9d5-842a-42b8-9c99-9b7213f0040f"
+   },
+   {
+    "action": "View tab",
+    "keys": [
+     [
+      "Alt"
+     ],
+     [
+      "W"
+     ]
+    ],
+    "importance": "useful",
+    "source": "https://support.microsoft.com/en-us/office/keyboard-shortcuts-in-excel-1798d9d5-842a-42b8-9c99-9b7213f0040f"
+   },
+   {
+    "action": "Define name",
+    "keys": [
+     [
+      "Alt"
+     ],
+     [
+      "M"
+     ],
+     [
+      "M"
+     ],
+     [
+      "D"
+     ]
+    ],
+    "importance": "advanced",
+    "source": "https://support.microsoft.com/en-us/office/keyboard-shortcuts-in-excel-1798d9d5-842a-42b8-9c99-9b7213f0040f"
+   },
+   {
+    "action": "Autofit column width",
+    "keys": [
+     [
+      "Alt"
+     ],
+     [
+      "H"
+     ],
+     [
+      "O"
+     ],
+     [
+      "I"
+     ]
+    ],
+    "importance": "core",
+    "source": "UNVERIFIED (memory)"
+   },
+   {
+    "action": "Freeze panes",
+    "keys": [
+     [
+      "Alt"
+     ],
+     [
+      "W"
+     ],
+     [
+      "F"
+     ],
+     [
+      "F"
+     ]
+    ],
+    "importance": "useful",
+    "source": "UNVERIFIED (memory)"
+   },
+   {
+    "action": "Sort dialog",
+    "keys": [
+     [
+      "Alt"
+     ],
+     [
+      "A"
+     ],
+     [
+      "S"
+     ],
+     [
+      "S"
+     ]
+    ],
+    "importance": "useful",
+    "source": "UNVERIFIED (memory)"
+   }
+  ]
+ }
+]

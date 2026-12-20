@@ -1,0 +1,32 @@
+/* text surgery (drills/edit.js). The goal view and the live field share one font, size, line
+   height and padding, and both have a line-number gutter, so a mark above sits over the same
+   column as the character below. */
+.drill.edit { justify-content: flex-start; align-items: stretch; width: min(100%, 860px); margin: 0 auto; gap: .45rem; padding-top: 1.2rem; }
+.drill.edit .edit-head { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; min-height: 2.2rem; }
+.drill.edit .edit-say { font-size: 1.3rem; font-weight: 600; line-height: 1.35; }
+.drill.edit.waiting .edit-say { font-size: 1.8rem; }
+.drill.edit .edit-meta { color: var(--dim); font-size: .9rem; white-space: nowrap; font-family: var(--mono); }
+.drill.edit .edit-label { color: var(--dim); font-size: .8rem; text-transform: uppercase; letter-spacing: .06em; margin-top: .4rem; }
+.drill.edit .edit-pane { display: grid; grid-template-columns: 2.6rem 1fr; background: var(--panel); border: 1px solid var(--stroke); border-radius: 10px; overflow: hidden; }
+.drill.edit .edit-gutter { font-family: var(--mono); font-size: 1.05rem; line-height: 1.6; padding: .6rem .5rem .6rem 0; text-align: right; color: var(--dim); background: #0f1622; user-select: none; }
+.drill.edit .edit-code { font-family: var(--mono); font-size: 1.05rem; line-height: 1.6; padding: .6rem .8rem; margin: 0; tab-size: 4; white-space: pre; color: var(--text); }
+.drill.edit .edit-view { min-height: calc(6 * 1.6em + 1.2rem); overflow-x: auto; }
+.drill.edit.waiting .edit-view .edit-line { white-space: normal; font-family: var(--sans); color: var(--text); line-height: 1.5; }
+.drill.edit .edit-line { min-height: 1.6em; }
+.drill.edit .edit-field { display: block; width: 100%; height: calc(7 * 1.6em + 1.2rem); border: 0; outline: none; resize: none; background: transparent; overflow: auto; caret-color: var(--warn); }
+.drill.edit .edit-pane:focus-within { border-color: var(--mod); }
+.drill.edit .edit-field:disabled { opacity: .5; }
+.drill.edit .edit-field::selection { background: #3a5f9e; color: #fff; }
+
+/* marks in the goal view */
+.drill.edit .m-sel { background: #2b4a7e; color: #fff; border-radius: 2px; }
+.drill.edit .m-del { background: #5a2330; color: #ffd0d7; text-decoration: line-through; text-decoration-color: var(--bad); }
+.drill.edit .m-move { background: #4a3a1c; color: #ffe2a8; border-radius: 2px; }
+.drill.edit .m-fix { background: #4a3a1c; color: #ffe2a8; text-decoration: underline wavy var(--warn); }
+.drill.edit .m-nl { display: inline-block; width: .7ch; }
+.drill.edit .m-caret { position: relative; display: inline-block; width: 0; height: 1em; vertical-align: text-bottom; }
+.drill.edit .m-caret::before { content: ''; position: absolute; left: -1px; top: -.15em; bottom: -.2em; width: 3px; background: var(--warn); border-radius: 1px; box-shadow: 0 0 6px var(--warn); }
+
+.drill.edit .edit-feedback { min-height: 1.6rem; color: var(--dim); font-size: 1rem; margin-top: .4rem; }
+.drill.edit .edit-feedback.good { color: var(--good); font-family: var(--mono); }
+.drill.edit .edit-note { min-height: 1.4rem; color: var(--dim); font-size: .9rem; line-height: 1.45; }

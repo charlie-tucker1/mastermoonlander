@@ -1,0 +1,25 @@
+{
+  "name": "mastermoonlander",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "A trainer for the layers, home-row mods, combos and shortcuts of a ZSA Moonlander layout",
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "build": "node build.mjs",
+    "e2e": "node tests/e2e/all.mjs",
+    "serve": "python3 serve.py",
+    "layout:fetch": "node tools/oryx.mjs fetch",
+    "layout:check": "node tools/oryx.mjs check",
+    "screenshots": "node tools/screenshots.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/charlie-tucker1/mastermoonlander.git"
+  },
+  "homepage": "https://github.com/charlie-tucker1/mastermoonlander"
+}

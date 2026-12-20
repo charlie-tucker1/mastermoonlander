@@ -1,0 +1,28 @@
+/* Number entry: a ledger column on the left, the NUM layer on the right. */
+.drill.numpad { display: flex; flex-direction: column; gap: .75rem; padding-top: .75rem; }
+.drill.numpad .np-head { text-align: center; }
+.drill.numpad .np-head:empty { display: none; }
+.drill.numpad .np-head .sub { margin: .35rem auto; }
+.drill.numpad .np-head .np-note { color: var(--warn); font-size: 1rem; }
+.drill.numpad .np-body { width: 100%; display: flex; gap: 1.5rem; align-items: flex-start; }
+.drill.numpad .np-col { flex: 0 0 23rem; }
+.drill.numpad .np-side { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: .5rem; }
+.drill.numpad .np-side .board-wrap { width: 100%; }
+.drill.numpad .np-side .route { min-height: 1.5rem; }
+.drill.numpad .np-side .feedback { text-align: center; }
+
+.drill.numpad .np-ledger { background: var(--panel); border: 1px solid var(--stroke); border-radius: 10px; padding: .4rem 0; font-family: var(--mono); }
+.drill.numpad .np-row { display: grid; grid-template-columns: 1.8rem 1fr 1fr 4.2rem; align-items: center; gap: .5rem; padding: .32rem .8rem; font-size: 1.35rem; min-height: 2.1rem; border-left: 3px solid transparent; }
+.drill.numpad .np-row + .np-row { border-top: 1px solid var(--stroke); }
+.drill.numpad .np-label { font-family: var(--sans); font-size: .8rem; color: var(--dim); min-height: 0; padding-top: 0; }
+.drill.numpad .np-n { color: var(--dim); font-size: .8rem; text-align: right; }
+.drill.numpad .np-val { text-align: right; white-space: nowrap; }
+.drill.numpad .np-typed { text-align: right; white-space: nowrap; color: var(--good); }
+.drill.numpad .np-mark { font-family: var(--sans); font-size: .75rem; color: var(--warn); text-align: right; }
+.drill.numpad .np-row.ok .np-val { color: var(--dim); }
+.drill.numpad .np-row.cur { background: #1a2436; border-left-color: var(--good); }
+.drill.numpad .np-row.cur .np-typed { color: var(--text); }
+.drill.numpad .np-val .done { color: var(--dim); }
+.drill.numpad .np-val .at { color: var(--bg); background: var(--good); border-radius: 3px; padding: 0 1px; }
+.drill.numpad .np-val .at.bad { background: var(--bad); }
+.drill.numpad .caret { display: inline-block; min-width: .6em; border-bottom: 2px solid var(--good); margin-left: 1px; color: var(--dim); font-size: 1rem; }
