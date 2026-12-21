@@ -759,8 +759,13 @@ details.apps summary { cursor: pointer; font-weight: 600; font-size: 1.05rem; pa
       bigrams: plain(raw.bigrams),
       days: plain(raw.days),
       trials: Array.isArray(raw.trials) ? raw.trials.filter((t) => Array.isArray(t) && typeof t[1] === "string") : [],
-      settings: plain(raw.settings)
+      settings: settingsOf(raw.settings)
     };
+  }
+  function settingsOf(raw) {
+    const settings = { ...plain(raw) };
+    delete settings.layerMap;
+    return settings;
   }
   function createStore(storage = globalThis.localStorage) {
     let timer = null;
@@ -826,6 +831,7 @@ details.apps summary { cursor: pointer; font-weight: 600; font-size: 1.05rem; pa
 
   // src/layout.js
   var LAYERS = ["BASE", "NAV", "SYM", "NUM", "SYS", "MOUSE"];
+  var BOARD_LAYERS = ["BASE", "NUM", "MOUSE", "SYM", "NAV", "SYS"];
   var LAYER_COLOUR = {
     BASE: "#d3dbe8",
     MOD: "#6ea8fe",
@@ -1432,7 +1438,7 @@ ${ARROW[em.dir]}`;
     const leftCol = n - 1 - colFromInner;
     return 36 + (leftCol <= 4 ? leftCol * 5 + row : leftCol === 5 ? 25 + row : 29 + row);
   }
-  function createHidLink({ onEvent, onStatus, layerMap = {} } = {}) {
+  function createHidLink({ onEvent, onStatus } = {}) {
     const st = {
       linked: false,
       device: null,
@@ -1440,7 +1446,6 @@ ${ARROW[em.dir]}`;
       protocol: null,
       layer: "BASE",
       layerNumber: 0,
-      layerMap: { ...layerMap },
       pressed: /* @__PURE__ */ new Set(),
       lastDown: null,
       downAt: /* @__PURE__ */ new Map(),
@@ -1463,9 +1468,7 @@ ${ARROW[em.dir]}`;
       report.set(bytes);
       await st.device.sendReport(0, report);
     }
-    function layerName(n) {
-      return st.layerMap[n] ?? LAYERS[n] ?? `layer ${n}`;
-    }
+    const layerName = (n) => BOARD_LAYERS[n] ?? `layer ${n}`;
     function onReport(e) {
       const b = new Uint8Array(e.data.buffer, e.data.byteOffset, e.data.byteLength);
       const t = e.timeStamp > 0 ? e.timeStamp : performance.now();
@@ -1484,17 +1487,7 @@ ${ARROW[em.dir]}`;
           break;
         case 5: {
           st.layerNumber = b[1];
-          const holds = Object.entries(LAYER_HOLD).filter(([, key]) => st.pressed.has(key));
-          if (b[1] > 0 && holds.length === 1) {
-            const [name, key] = holds[0];
-            const lockSince = (st.downAt.get(NUM_LOCK_KEY) ?? -1) >= (st.downAt.get(key) ?? 0);
-            const taken = Object.entries(st.layerMap).some(([n, nm]) => nm === name && Number(n) !== b[1]);
-            if (!lockSince && !taken && st.layerMap[b[1]] !== name) {
-              st.layerMap[b[1]] = name;
-              onEvent?.({ type: "hid", kind: "layermap", map: { ...st.layerMap }, t });
-            }
-          }
-          st.layer = b[1] === 0 ? "BASE" : layerName(b[1]);
+          st.layer = layerName(b[1]);
           note2(`layer ${b[1]} (${st.layer})`);
           onEvent?.({ type: "hid", kind: "layer", layer: st.layer, number: b[1], t });
           break;
@@ -3609,18 +3602,10 @@ ${ARROW[em.dir]}`;
     let lastEsc = 0;
     let hudState = {};
     const hid = createHidLink({
-      layerMap: state.settings.layerMap ?? {},
       onStatus: () => {
         if (screen === "setup" || screen === "home") render();
       },
-      onEvent: (ev) => {
-        if (ev.kind === "layermap") {
-          state.settings.layerMap = ev.map;
-          store.save(state);
-          return;
-        }
-        input.inject(ev);
-      }
+      onEvent: (ev) => input.inject(ev)
     });
     const input = createInput(onInput);
     const caps = () => ({ ...input.caps(), hid: hid.state.linked, unseen: state.settings.unseen ?? {} });
@@ -3993,7 +3978,7 @@ ${ARROW[em.dir]}`;
       setupLog = (ev) => {
         let line = null;
         if (ev.type === "key") line = `${ev.phase === "down" ? "down" : "up  "}  key=${JSON.stringify(ev.key)} code=${ev.code} mods=${ev.mods}${ev.repeat ? " repeat" : ""}${ev.sig ? "  →  " + ev.sig : ""}`;
-        else if (ev.type === "hid" && ev.kind !== "layermap") {
+        else if (ev.type === "hid") {
           line = `usb ${ev.kind} ${ev.kind === "layer" ? ev.layer + " (" + ev.number + ")" : "key " + ev.key + " " + (KEYS[ev.key] ? "[" + describeKey(ev.key) + "]" : "")}`;
           board.show({ layer: hid.state.layer, pressed: hid.state.pressed });
         } else if (ev.type === "wheel") line = `wheel dx=${ev.dx} dy=${ev.dy}`;

@@ -1,14 +1,22 @@
 // The Moonlander layout "quant driver" as data.
 //
 // Source: the layout in ZSA's Oryx configurator (layout XQbmx), written out in layout/README.md.
+// layout/oryx.json is that layout as Oryx's public API returned it.
 // When the layout changes in Oryx, change it here and in layout/wallpapers/make_wallpapers.py:
-//   npm run layout:check   lists the keys where these tables no longer match Oryx
-//   npm test               fails if this file and the wallpaper script disagree (tests/layout.test.js)
+//   npm run layout:fetch -- XQbmx   saves the layout from Oryx as layout/oryx.json
+//   npm run layout:check            lists the keys where these tables no longer match that file
+//   npm test                        fails if this file disagrees with layout/oryx.json
+//                                   (tests/oryx.test.js) or with the wallpaper script (tests/layout.test.js)
 //
 // Key order is Oryx's: left half rows of 7, 7, 7, 6, 5 keys, then its 4 thumb keys (0..35);
 // the right half the same way (36..71), each right-hand row listed from the inner column outwards.
 
 export const LAYERS = ['BASE', 'NAV', 'SYM', 'NUM', 'SYS', 'MOUSE'];
+
+// The same layers in the order the keyboard itself numbers them: their order in Oryx, 0 first.
+// The USB link reports the active layer by this number (src/hid.js); LAYERS above is only the
+// order the trainer shows and teaches them in. `npm run layout:check` compares this with Oryx.
+export const BOARD_LAYERS = ['BASE', 'NUM', 'MOUSE', 'SYM', 'NAV', 'SYS'];
 
 export const LAYER_COLOUR = {
   BASE: '#d3dbe8', MOD: '#6ea8fe',

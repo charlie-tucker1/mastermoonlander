@@ -8,7 +8,7 @@
 // NOT YET RUN AGAINST A REAL BOARD. Works only in Chrome and Edge, and only from a page served
 // over http://localhost or https (the Key test on the Setup page shows what arrives).
 
-import { LAYERS, LAYER_HOLD, NUM_LOCK_KEY } from './layout.js';
+import { BOARD_LAYERS, NUM_LOCK_KEY } from './layout.js';
 
 const VENDOR = 0x3297;
 const USAGE_PAGE = 0xff60;
@@ -54,10 +54,10 @@ export function keyToLed(index) {
   return 36 + (leftCol <= 4 ? leftCol * 5 + row : leftCol === 5 ? 25 + row : 29 + row);
 }
 
-export function createHidLink({ onEvent, onStatus, layerMap = {} } = {}) {
+export function createHidLink({ onEvent, onStatus } = {}) {
   const st = {
     linked: false, device: null, firmware: null, protocol: null,
-    layer: 'BASE', layerNumber: 0, layerMap: { ...layerMap },
+    layer: 'BASE', layerNumber: 0,
     pressed: new Set(), lastDown: null, downAt: new Map(), upAt: new Map(),
     reports: 0, unknown: 0, log: [],
     recentlyDown(key, within = 350) {
@@ -74,9 +74,10 @@ export function createHidLink({ onEvent, onStatus, layerMap = {} } = {}) {
     await st.device.sendReport(0, report);
   }
 
-  function layerName(n) {
-    return st.layerMap[n] ?? LAYERS[n] ?? `layer ${n}`;
-  }
+  // The keyboard reports a layer by number: the layer's place in Oryx, which BOARD_LAYERS
+  // records and `npm run layout:check` compares with Oryx. A board flashed with a layout whose
+  // layers are in another order gets wrong names here until that table follows.
+  const layerName = (n) => BOARD_LAYERS[n] ?? `layer ${n}`;
 
   function onReport(e) {
     const b = new Uint8Array(e.data.buffer, e.data.byteOffset, e.data.byteLength);
@@ -96,20 +97,7 @@ export function createHidLink({ onEvent, onStatus, layerMap = {} } = {}) {
         break;
       case 0x05: {
         st.layerNumber = b[1];
-        // Learn the layer numbering from the thumb that is down when the layer changes: only when
-        // exactly one layer thumb is down, the NUM-lock key has not been touched since it went
-        // down (the lock changes the layer by itself), and no other number already has that name.
-        const holds = Object.entries(LAYER_HOLD).filter(([, key]) => st.pressed.has(key));
-        if (b[1] > 0 && holds.length === 1) {
-          const [name, key] = holds[0];
-          const lockSince = (st.downAt.get(NUM_LOCK_KEY) ?? -1) >= (st.downAt.get(key) ?? 0);
-          const taken = Object.entries(st.layerMap).some(([n, nm]) => nm === name && Number(n) !== b[1]);
-          if (!lockSince && !taken && st.layerMap[b[1]] !== name) {
-            st.layerMap[b[1]] = name;
-            onEvent?.({ type: 'hid', kind: 'layermap', map: { ...st.layerMap }, t });
-          }
-        }
-        st.layer = b[1] === 0 ? 'BASE' : layerName(b[1]);
+        st.layer = layerName(b[1]);
         note(`layer ${b[1]} (${st.layer})`);
         onEvent?.({ type: 'hid', kind: 'layer', layer: st.layer, number: b[1], t });
         break;

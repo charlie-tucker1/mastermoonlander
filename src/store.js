@@ -34,8 +34,15 @@ export function migrate(raw) {
     base: { ...base.base, ...plain(raw.base) },
     items, bigrams: plain(raw.bigrams), days: plain(raw.days),
     trials: Array.isArray(raw.trials) ? raw.trials.filter((t) => Array.isArray(t) && typeof t[1] === 'string') : [],
-    settings: plain(raw.settings),
+    settings: settingsOf(raw.settings),
   };
+}
+
+/** Saved settings, without ones the trainer no longer keeps. */
+function settingsOf(raw) {
+  const settings = { ...plain(raw) };
+  delete settings.layerMap; // layer numbers once guessed from thumb holds; now BOARD_LAYERS in src/layout.js
+  return settings;
 }
 
 export function createStore(storage = globalThis.localStorage) {

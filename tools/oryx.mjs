@@ -7,7 +7,7 @@
 //
 // Node 22 or later, no dependencies. `node tools/oryx.mjs --help` repeats the lists below.
 //
-// VERIFIED against real answers from https://oryx.zsa.io/graphql (fetched 2026-12-20)
+// VERIFIED against real answers from https://oryx.zsa.io/graphql (fetched 2026-12-20 and 2026-12-21)
 //   - Key order. A layer has 72 keys: the left half in rows of 7, 7, 7, 6 and 5 keys, then its 4
 //     thumb keys (0..35), then the right half the same way (36..71), each right-hand row from the
 //     inner column outwards. This is the order src/layout.js uses. Checked against the keymap.c
@@ -25,19 +25,27 @@
 //     rightCtrl, rightShift, rightAlt, rightGui. Seen on two keys of ZSA's default Voyager layout
 //     (Ctrl+Shift+Tab and Ctrl+Tab), which its generated keymap.c compiles to LCTL(LSFT(KC_TAB)) and
 //     LCTL(KC_TAB).
+//   - This project's own layout (layout/oryx.json, fetched 2026-12-21), which adds:
+//       - Layer order. The file lists layers in Oryx's order, which is not the order src/layout.js
+//         lists them in, and a key names a layer by its number in the file: MO with layer 4 is the
+//         file's fifth layer. So layers are paired by title where the titles allow it.
+//       - Combos: { keyIndices, layerIdx, name, trigger }, where keyIndices are key numbers in the
+//         order above and trigger is a whole key object ({ tap: { code, ... }, hold: null, ... }).
+//       - The codes it uses: TG, the mouse wheel (KC_MS_WH_UP and the other three), KC_MS_BTN3,
+//         KC_KP_ASTERISK, KC_PSCR, the short shifted-symbol names (KC_EXLM, KC_LCBR, ...).
 //
 // NOT VERIFIED (no real answer containing them has been seen)
-//   - Combos. "combos" was null in every layout looked at. The fields are read as: keyIndices =
-//     key numbers in the order above, trigger = a key action like "tap". `check` says so again
-//     whenever it compares combos.
-//   - Code names that were not in those layouts: mouse wheel, mouse button 3 and up, TO, TT, OSL,
-//     OSM, the keypad other than KC_KP_PLUS, F13-F24 and the rest. They are QMK's names (long and
-//     short spellings, from quantum/keycodes.h); whether Oryx spells them the same way is assumed.
+//   - Other shapes for a combo's "trigger" (a code as a string, a bare action) are accepted
+//     because they are plausible, not because they were seen.
+//   - Code names that were not in those layouts: mouse buttons 4 and up, TO, TT, OSL, OSM, the
+//     rest of the keypad, F13-F24 and others. They are QMK's names (long and short spellings,
+//     from quantum/keycodes.h); whether Oryx spells them the same way is assumed.
 //   - Other shapes for "modifiers" (a list of names, or a string) are accepted because they are
 //     plausible, not because they were seen. Anything else is reported as unmapped.
-//   - "macro", "doubleTap", "tapHold", "modifier" and the per-key "tappingTerm" were always null.
-//     A macro key is reported as unmapped. A double-tap or tap-then-hold action is named in a note
-//     and not compared. tappingTerm is not read.
+//   - "macro", "doubleTap", "tapHold" and "modifier" were always null. A macro key is reported as
+//     unmapped. A double-tap or tap-then-hold action is named in a note and not compared.
+//   - The per-key "tappingTerm" (a number of milliseconds on two keys of this project's layout) and
+//     the revision's "config" (tapping term, chordal hold, ...) are saved by fetch and not read.
 //   - KeyboardEvent.key names for keys this project's own layout does not use (BrowserBack,
 //     LaunchMail and the like) are from the UI Events key list and were not checked in a browser.
 //   - What the API answers for a private layout.
@@ -535,36 +543,70 @@ function oddPositions(file) {
 
 function defaultProject() {
   return {
-    LAYERS: layout.LAYERS, BINDINGS: layout.BINDINGS, COMBOS: layout.COMBOS ?? [], KEYPAD: layout.KEYPAD ?? {},
+    LAYERS: layout.LAYERS, BOARD_LAYERS: layout.BOARD_LAYERS ?? null,
+    BINDINGS: layout.BINDINGS, COMBOS: layout.COMBOS ?? [], KEYPAD: layout.KEYPAD ?? {},
     keyName: layout.keyName,
   };
 }
 
 /**
- * Every layer of the file, translated. names[i] is the project's name for layer i, for every layer
- * either side has (a key can point at a layer the file itself does not hold).
+ * Which of the project's layers each layer of the file is. Oryx keeps layers in the order the
+ * keyboard numbers them, which need not be the order the project lists them in, so:
+ *   by title        a layer whose title is the name of a project layer (case and surrounding
+ *                   spaces aside), and is no other layer's title in the file, is that layer;
+ *   by elimination  every other layer takes the next project layer that no title claimed, in the
+ *                   keyboard's order (BOARD_LAYERS, or LAYERS for a project without that table).
+ *                   With no usable title at all, this is pairing by position.
+ * Returns { by, names, how }:
+ *   names[i]  the project's name for the file's layer i, or 'L<i>' when the project has none left.
+ *             It is also what a key that names layer i by number means, so it runs on past the
+ *             file's last layer with the project layers still unclaimed.
+ *   how[i]    'title', 'order' (by elimination) or null (no project layer), per layer of the file.
+ *   by        'title' when every layer of the file was paired by title, 'position' when none was,
+ *             'both' otherwise.
  */
-function translateAll(file, project) {
-  const names = Array.from({ length: Math.max(file.layers.length, project.LAYERS.length) }, (_, i) => project.LAYERS[i] ?? 'L' + i);
-  const layers = file.layers.map((l, i) => ({
-    index: i, name: names[i], title: l.title, position: l.position,
-    keys: l.keys.map((k) => translateKey(k, i, names)),
-  }));
-  return { names, layers };
+function nameLayers(file, project) {
+  const known = new Map(project.LAYERS.map((name) => [name.toLowerCase(), name]));
+  const order = Array.isArray(project.BOARD_LAYERS) ? project.BOARD_LAYERS : project.LAYERS;
+  const titleOf = (l) => l.title.trim().toLowerCase();
+  const count = new Map();
+  for (const l of file.layers) count.set(titleOf(l), (count.get(titleOf(l)) ?? 0) + 1);
+  const names = file.layers.map((l) => (count.get(titleOf(l)) === 1 ? known.get(titleOf(l)) ?? null : null));
+  const how = names.map((name) => (name ? 'title' : null));
+  const free = order.filter((name) => !names.includes(name));
+  names.forEach((name, i) => {
+    if (name) return;
+    if (free.length) { names[i] = free.shift(); how[i] = 'order'; } else names[i] = 'L' + i;
+  });
+  names.push(...free); // layer numbers past the end of the file
+  const titled = how.filter((h) => h === 'title').length;
+  return { by: titled === file.layers.length ? 'title' : titled ? 'both' : 'position', names, how };
 }
 
-function pairLayers(file, project) {
-  const count = Math.max(file.layers.length, project.LAYERS.length);
-  const pairing = [];
-  for (let i = 0; i < count; i++) {
-    const name = project.LAYERS[i] ?? null;
-    const oryx = file.layers[i] ?? null;
-    let warning = null;
-    if (name && oryx && oryx.title.trim().toLowerCase() !== name.toLowerCase()) {
-      warning = `Oryx's title is ${oryx.title.trim() ? `"${oryx.title.trim()}"` : 'empty'}, the trainer's name is ${name}`;
-    }
-    pairing.push({ index: i, name, title: oryx ? oryx.title : null, warning });
-  }
+/** Every layer of the file, translated; `names` as nameLayers gives them. */
+function translateAll(file, names) {
+  return file.layers.map((l, i) => ({
+    index: i, name: names[i] ?? 'L' + i, title: l.title, position: l.position,
+    keys: l.keys.map((k) => translateKey(k, i, names)),
+  }));
+}
+
+/**
+ * One row per layer of the file, in the file's order, then one per project layer the file has no
+ * layer for: { index, name, title, how, warning }. index is the layer's number in the file (null for a
+ * project layer without one); name is the project's layer (null when it has none); how is 'title',
+ * 'order' (by elimination) or null, as nameLayers gives it.
+ */
+function pairLayers(file, project, naming = nameLayers(file, project)) {
+  const pairing = file.layers.map((oryx, i) => {
+    const name = project.LAYERS.includes(naming.names[i]) ? naming.names[i] : null;
+    const title = oryx.title.trim();
+    const warning = name && title.toLowerCase() !== name.toLowerCase()
+      ? `Oryx's title is ${title ? `"${title}"` : 'empty'}, the trainer's name is ${name}` : null;
+    return { index: i, name, title: oryx.title, how: name ? naming.how[i] : null, warning };
+  });
+  const paired = new Set(pairing.map((p) => p.name));
+  for (const name of project.LAYERS) if (!paired.has(name)) pairing.push({ index: null, name, title: null, how: null, warning: null });
   return pairing;
 }
 
@@ -593,17 +635,36 @@ function translateCombo(combo, names) {
  */
 export function check(json, project = defaultProject()) {
   const file = readExport(json);
-  const { names, layers } = translateAll(file, project);
+  const naming = nameLayers(file, project);
+  const { names } = naming;
+  const layers = translateAll(file, names);
   const differences = [], unmapped = [], ignored = [], notes = [];
   if (oddPositions(file)) notes.push(oddPositions(file));
   const baseName = project.LAYERS[0];
   const baseT = project.BINDINGS[baseName] ?? [];
   const baseO = layers[0]?.keys ?? [];
   const keyName = (k) => project.keyName?.(k) ?? '';
+  const setKeys = (keys) => keys.filter((em) => em.type !== 'transparent' && em.type !== 'none').length;
 
-  const shared = Math.min(layers.length, project.LAYERS.length);
-  for (let i = 0; i < shared; i++) {
-    const layerName = names[i];
+  // The keyboard starts on the file's first layer, and a transparent key falls through to it.
+  if (layers.length && layers[0].name !== baseName) {
+    differences.push({
+      kind: 'layer', layer: baseName, layerIndex: 0, key: null,
+      text: `Oryx's first layer is "${layers[0].title}", which pairs with ${project.LAYERS.includes(layers[0].name) ? layers[0].name : 'no layer of the trainer'}; the trainer's first layer is ${baseName}. Transparent keys are compared against the wrong layer until this is put right.`,
+    });
+  }
+
+  let compared = 0;
+  for (let i = 0; i < layers.length; i++) {
+    const layerName = layers[i].name;
+    if (!project.LAYERS.includes(layerName)) {
+      differences.push({
+        kind: 'layer', layer: layerName, layerIndex: i, key: null,
+        text: `Oryx has a layer at position ${i} ("${layers[i].title}", ${plural(setKeys(layers[i].keys), 'key')} set); the trainer has no layer for it`,
+      });
+      continue;
+    }
+    compared++;
     const table = project.BINDINGS[layerName] ?? [];
     const kpList = project.KEYPAD?.[layerName] ?? [];
     const off = [], sameEffect = [];
@@ -649,19 +710,27 @@ export function check(json, project = defaultProject()) {
       notes.push(`${layerName}: ${plural(sameEffect.length, 'key')} (${sameEffect.join(' ')}) ${sameEffect.length === 1 ? 'is' : 'are'} transparent on one side and written out as the same key as BASE on the other. Same effect. Not counted.`);
     }
   }
-  for (let i = shared; i < layers.length; i++) {
-    const set = layers[i].keys.filter((em) => em.type !== 'transparent' && em.type !== 'none').length;
+  const inFile = new Set(layers.map((l) => l.name));
+  for (const name of project.LAYERS) {
+    if (inFile.has(name)) continue;
+    const set = (project.BINDINGS[name] ?? []).filter((em) => em != null).length;
     differences.push({
-      kind: 'layer', layer: names[i], layerIndex: i, key: null,
-      text: `Oryx has a layer at position ${i} ("${layers[i].title}", ${plural(set, 'key')} set); the trainer has no layer there`,
+      kind: 'layer', layer: name, layerIndex: null, key: null,
+      text: `the trainer lists ${plural(set, 'key')} on this layer; the Oryx file has no layer for it`,
     });
   }
-  for (let i = shared; i < project.LAYERS.length; i++) {
-    const set = (project.BINDINGS[project.LAYERS[i]] ?? []).filter((em) => em != null).length;
-    differences.push({
-      kind: 'layer', layer: project.LAYERS[i], layerIndex: i, key: null,
-      text: `the trainer lists ${plural(set, 'key')} on this layer; the Oryx file has no layer at position ${i}`,
-    });
+
+  // The keyboard reports a layer by its number, which is the layer's place in Oryx. A layer
+  // paired by its title says what that place is; one paired by elimination was only assumed.
+  if (Array.isArray(project.BOARD_LAYERS)) {
+    const moved = layers.some((l, i) => naming.how[i] === 'title' && project.BOARD_LAYERS[i] !== l.name);
+    if (moved) {
+      const theirs = layers.map((l) => (project.LAYERS.includes(l.name) ? l.name : `"${l.title}"`));
+      differences.push({
+        kind: 'order', layer: 'BOARD_LAYERS', layerIndex: null, key: null,
+        text: `Oryx's order is ${theirs.join(', ')}; BOARD_LAYERS in src/layout.js is ${project.BOARD_LAYERS.join(', ')}. The keyboard reports a layer by its number in Oryx's order, and the USB link names it from BOARD_LAYERS.`,
+      });
+    }
   }
 
   // combos
@@ -670,7 +739,6 @@ export function check(json, project = defaultProject()) {
   if (!oryxCombos.length) {
     if (ours.length) notes.push(`Combos: the Oryx file has none; src/layout.js lists ${ours.length} (${ours.map((c) => c.id).join(', ')}). Not compared.`);
   } else {
-    notes.push('Combos were compared. Their shape in Oryx\'s answer is not verified: keyIndices is read as key numbers, trigger as a key action.');
     const keyOf = (keys) => [...keys].sort((a, b) => a - b).join('+');
     const label = (keys) => `${keys.join('+')} (${keys.map(keyName).join(' + ')})`;
     const seen = new Set();
@@ -696,7 +764,8 @@ export function check(json, project = defaultProject()) {
 
   return {
     meta: { title: file.title, hashId: file.hashId, revisionId: file.revisionId, createdAt: file.createdAt },
-    pairing: pairLayers(file, project), differences, unmapped, ignored, notes, layersCompared: shared,
+    pairing: pairLayers(file, project, naming), pairedBy: naming.by,
+    differences, unmapped, ignored, notes, layersCompared: compared,
   };
 }
 
@@ -710,12 +779,18 @@ function describeFile(meta) {
   return parts.join(' ');
 }
 
-function pairingLines(pairing) {
-  const lines = ['Layers, paired by position:'];
+const PAIRED = {
+  title: 'Layers, paired by title (the number is the layer\'s place in Oryx, which is the number the keyboard reports):',
+  both: 'Layers, paired by title where the title is the name of one trainer layer; the rest took the trainer layers left over, in the keyboard\'s order:',
+  position: 'Layers, paired by position (no title in the Oryx file is the name of one trainer layer):',
+};
+
+function pairingLines(pairing, by = 'position') {
+  const lines = [PAIRED[by] ?? PAIRED.position];
   const w = Math.max(...pairing.map((p) => (p.name ?? '(none)').length));
   for (const p of pairing) {
-    const oryx = p.title == null ? 'no layer at this position in the Oryx file' : `Oryx "${p.title}"`;
-    lines.push(`  ${p.index}  ${(p.name ?? '(none)').padEnd(w)}  ${oryx}`);
+    const oryx = p.title == null ? 'no layer for it in the Oryx file' : `Oryx "${p.title}"`;
+    lines.push(`  ${p.index ?? '-'}  ${(p.name ?? '(none)').padEnd(w)}  ${oryx}${by === 'both' && p.how === 'order' ? '  (left over)' : ''}`);
   }
   for (const p of pairing) if (p.warning) lines.push(`  warning: layer ${p.index}: ${p.warning}`);
   return lines;
@@ -725,7 +800,7 @@ const compactRaw = (raw) => JSON.stringify(raw, (_, v) => (v === null ? undefine
 
 /** The text `check` prints for a result of check(). */
 export function formatCheck(result) {
-  const lines = [describeFile(result.meta), '', ...pairingLines(result.pairing), ''];
+  const lines = [describeFile(result.meta), '', ...pairingLines(result.pairing, result.pairedBy), ''];
   const { differences, unmapped, ignored, notes } = result;
   if (differences.length) {
     lines.push(`Differences (${differences.length}): layer, key number, the key's BASE legend, what Oryx has, what the trainer (src/layout.js) has`);
@@ -768,6 +843,7 @@ export function formatCheck(result) {
     if (differences.some((d) => d.kind === 'key')) {
       lines.push('After editing BASE or UPPER in src/layout.js, also review the tables there that repeat facts about');
       lines.push('single keys: LAYER_HOLD, NUM_LOCK_KEY, KEYPAD, HRM, PLAIN_MODS, NAV_MODS and COMBOS.');
+      lines.push('`node tools/oryx.mjs print` writes the tables out from the Oryx file.');
     }
   } else {
     lines.push(`Result: no differences. src/layout.js agrees with the Oryx file on ${plural(result.layersCompared, 'layer')} of ${KEY_COUNT} keys.`);
@@ -787,12 +863,14 @@ const ROW_STARTS = (() => {
 /** The file's layers as BASE and UPPER tables in the notation of src/layout.js, ready to paste. */
 export function printTables(json, project = defaultProject()) {
   const file = readExport(json);
-  const { names, layers } = translateAll(file, project);
+  const naming = nameLayers(file, project);
+  const { names } = naming;
+  const layers = translateAll(file, names);
   const lines = [
     `// ${describeFile({ title: file.title, hashId: file.hashId, revisionId: file.revisionId, createdAt: file.createdAt })}.`,
     '// Written by `node tools/oryx.mjs print`. Paste BASE and UPPER over the ones in src/layout.js;',
     '// hrm() and seq() are the helpers defined there.',
-    ...pairingLines(pairLayers(file, project)).map((l) => '// ' + l),
+    ...pairingLines(pairLayers(file, project, naming), naming.by).map((l) => '// ' + l),
     ...(oddPositions(file) ? ['// ' + oddPositions(file)] : []),
     '',
   ];
@@ -819,8 +897,11 @@ export function printTables(json, project = defaultProject()) {
   lines.push('];', '');
 
   // UPPER: only the keys a layer sets, in runs
+  // in the order src/layout.js lists its layers, whatever the order of the file
+  const rank = (layer) => { const at = project.LAYERS.indexOf(layer.name); return at < 0 ? Infinity : at; };
+  const upper = layers.slice(1).sort((a, b) => rank(a) - rank(b) || a.index - b.index);
   lines.push('const UPPER = {');
-  for (const layer of layers.slice(1)) {
+  for (const layer of upper) {
     lines.push(`  ${/^[A-Za-z_$][\w$]*$/.test(layer.name) ? layer.name : quote(layer.name)}: {`);
     const asides = [];
     for (let r = 0; r < ROW_STARTS.length - 1; r++) {
@@ -863,6 +944,8 @@ export function printTables(json, project = defaultProject()) {
   });
   const objectText = (o, value) => '{ ' + Object.entries(o).map(([name, v]) => `${name}: ${value(v)}`).join(', ') + ' }';
   lines.push(
+    '// The layers in the keyboard\'s own order (the order of the Oryx file). From this file it would be:',
+    `//   export const BOARD_LAYERS = [${layers.map((l) => quote(l.name)).join(', ')}];`,
     '// Tables further down src/layout.js that repeat facts about single keys. From this file they would be:',
     `//   export const KEYPAD = ${objectText(keypadTable, (v) => `[${v.join(', ')}]`)};`,
     `//   export const LAYER_HOLD = ${objectText(holds, (v) => (v.length === 1 ? String(v[0]) : `${v[0]} /* also ${v.slice(1).join(', ')} */`))};`,
@@ -871,7 +954,7 @@ export function printTables(json, project = defaultProject()) {
   );
   const combos = combosOf(file).map((c) => translateCombo(c, names));
   if (combos.length) {
-    lines.push('// Combos in the Oryx file (their shape in Oryx\'s answer is not verified):');
+    lines.push('// Combos in the Oryx file:');
     for (const c of combos) {
       lines.push(c.em.type === 'unmapped'
         ? `//   unmapped: ${compactRaw(c.raw)} (${c.em.why})`
@@ -923,16 +1006,21 @@ Usage
       /graphql (developer tools, Network tab) as the file.
 
   node tools/oryx.mjs check [--file layout/oryx.json]
-      Compare the file with src/layout.js. Prints how the layers pair up (by position, with Oryx's
-      titles), then one line per difference: layer, key number, the key's BASE legend, what Oryx
-      has, what the trainer has. Exit code 0 if the two agree, 1 if anything differs or cannot be
-      translated, 2 if the file cannot be read.
+      Compare the file with src/layout.js. Prints how the layers pair up, then one line per
+      difference: layer, key number, the key's BASE legend, what Oryx has, what the trainer has.
+      Exit code 0 if the two agree, 1 if anything differs or cannot be translated, 2 if the file
+      cannot be read.
 
   node tools/oryx.mjs print [--file layout/oryx.json]
       Print the file's layers as BASE and UPPER tables in the notation of src/layout.js, ready to paste.
 
 How keys are compared
-  - Layers pair by position. A title that is not the trainer's name for the layer is a warning.
+  - Layers pair by title: a layer in Oryx titled with the name of a trainer layer (capitals aside)
+    is that layer, wherever Oryx keeps it. Its place is then compared with BOARD_LAYERS, the order
+    the keyboard numbers its layers in, which the USB link relies on.
+  - A layer with any other title, or a title two layers share, takes the next trainer layer no
+    title claimed, in BOARD_LAYERS order, and its title is a warning. With no usable title at
+    all, that is pairing by position.
   - A key that is transparent in Oryx equals a key src/layout.js does not list on that layer.
     So does a key one side leaves transparent and the other writes out as the same key as BASE.
   - Left and right Ctrl, Shift, Alt and Win are the same modifier.
@@ -941,19 +1029,23 @@ How keys are compared
   - Lighting, speaker and other keys that send nothing a web page can see are listed once and not compared.
   - Combos are compared with COMBOS only when the Oryx file has any.
 
-Verified against real answers from Oryx (2026-12-20)
+Verified against real answers from Oryx (2026-12-20 and 2026-12-21)
   - The key order (72 keys: left half rows of 7, 7, 7, 6, 5 then 4 thumb keys, then the right half
     the same way from the inner column outwards), against ZSA's default Moonlander layout and the
     firmware source Oryx generated for the same revision.
   - The key shapes and codes present in ZSA's default Moonlander and Voyager layouts, including an
     empty key (Oryx compiles it to KC_TRANSPARENT) and chord modifiers (an object of eight
     true/false values: leftCtrl, leftShift, leftAlt, leftGui and the four right-hand ones).
+  - This project's own layout (layout/oryx.json): layers stored in an order of their own and named
+    by number in that order, combos (keyIndices are key numbers, trigger is a whole key), TG, the
+    mouse wheel and the other codes it uses.
 
 Not verified
-  - Combos: no layout with combos has been read. keyIndices is taken as key numbers, trigger as a key action.
-  - Code names absent from those layouts (mouse wheel, TO, TT, OSL, most of the keypad, F13-F24, ...):
-    taken from QMK's keycode list. A code this tool does not know is reported as unmapped, never guessed.
-  - Macros, double-tap and tap-then-hold actions, one-shot modifiers, per-key tapping terms.
+  - A combo whose trigger is written as a bare code or a bare action.
+  - Code names absent from those layouts (TO, TT, OSL, most of the keypad, F13-F24, ...): taken
+    from QMK's keycode list. A code this tool does not know is reported as unmapped, never guessed.
+  - Macros, double-tap and tap-then-hold actions, one-shot modifiers.
+  - Per-key tapping terms and the layout's settings (tapping term, chordal hold) are not read.
   - What Oryx answers for a private layout.`;
 
 class UsageError extends Error {}

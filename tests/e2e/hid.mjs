@@ -64,27 +64,22 @@ try {
   pressed = await page.evaluate(() => [...window.trainer.hid.state.pressed]);
   assert.deepEqual(pressed, []);
 
-  // the layer numbering is learned from the thumb that is down when the layer changes
-  await page.evaluate(() => { window.__fake.push([0x06, 0, 5, 0xfe]); window.__fake.push([0x05, 2, 0xfe]); });
-  assert.equal(await page.evaluate(() => window.trainer.hid.state.layer), 'NAV', 'Space is down, so layer 2 is NAV on this board');
-  await page.evaluate(() => { window.__fake.push([0x07, 0, 5, 0xfe]); window.__fake.push([0x05, 0, 0xfe]); });
-  assert.equal(await page.evaluate(() => window.trainer.state.settings.layerMap[2]), 'NAV');
+  // The keyboard reports a layer by number; the name comes from the layout's own numbering
+  // (BOARD_LAYERS, the layer's place in Oryx): 4 is NAV and 1 is NUM, whatever key is down.
+  await page.evaluate(() => window.__fake.push([0x06, 0, 5, 0xfe])); // Space down
+  for (const [n, name] of [[4, 'NAV'], [1, 'NUM'], [3, 'SYM'], [5, 'SYS'], [2, 'MOUSE'], [9, 'layer 9'], [0, 'BASE']]) {
+    await page.evaluate((num) => window.__fake.push([0x05, num, 0xfe]), n);
+    assert.deepEqual(await page.evaluate(() => [window.trainer.hid.state.layer, window.trainer.hid.state.layerNumber]), [name, n]);
+  }
+  await page.evaluate(() => window.__fake.push([0x07, 0, 5, 0xfe]));
+  assert.equal(await page.evaluate(() => 'layerMap' in window.trainer.hid.state || 'layerMap' in window.trainer.state.settings), false, 'nothing about the numbering is guessed or stored');
 
-  // the NUM-lock key changes the layer by itself: tapping it inside a Space hold must not teach
-  // the page that layer 3 is NAV, and afterwards the page asks the board which layer it is on
-  await page.evaluate(() => {
-    const f = window.__fake;
-    f.push([0x06, 0, 5, 0xfe]); f.push([0x05, 1, 0xfe]);      // Space down: NAV (1) comes on
-    f.push([0x06, 6, 1, 0xfe]); f.push([0x07, 6, 1, 0xfe]);   // the NUM-lock key (row 1, col 6)
-    f.push([0x05, 3, 0xfe]);                                  // the lock's layer is reported
-    f.push([0x07, 0, 5, 0xfe]);
-  });
-  const learned = await page.evaluate(() => ({ map: window.trainer.hid.state.layerMap, pairs: window.__fake.sent.filter((r) => r[1] === 0x01).length }));
-  assert.equal(learned.map[2], 'NAV', 'the earlier lesson stands');
-  assert.notEqual(learned.map[1], 'NAV', 'one name is never given to two numbers');
-  assert.notEqual(learned.map[3], 'NAV', 'the lock key was touched during the hold: nothing is learned from that report');
-  assert.ok(learned.pairs >= 2, 'after the lock key the page pairs again to be told the true layer');
-  await page.evaluate(() => window.__fake.push([0x05, 0, 0xfe]));
+  // The NUM-lock key changes the layer by itself, and the board does not always report it: when
+  // the key comes up the page pairs again, so the board states the layer it is really on.
+  const pairsBefore = await page.evaluate(() => window.__fake.sent.filter((r) => r[1] === 0x01).length);
+  await page.evaluate(() => { window.__fake.push([0x06, 6, 1, 0xfe]); window.__fake.push([0x07, 6, 1, 0xfe]); }); // row 1, col 6
+  await page.waitForFunction((n) => window.__fake.sent.filter((r) => r[1] === 0x01).length > n, pairsBefore);
+  assert.equal(await page.evaluate(() => window.trainer.hid.state.layer), 'BASE', 'the fake board answers the pairing with layer 0');
 
   // --- an OS-level item (snap left = hold Tab, tap H) is checked by physical key
   await page.click('text=Back');
@@ -102,11 +97,11 @@ try {
   await page.waitForTimeout(80);
   assert.match(await page.evaluate(() => document.querySelector('.feedback').textContent), /hold key was not down/);
   // The real order of reports for a hold: Tab thumb down (col 5, row 11), H down (col 1, row 8),
-  // H up, then the keyboard says the layer came on (here layer 4), then Tab up and layer 0.
+  // H up, then the keyboard says the layer came on (SYS is layer 5), then Tab up and layer 0.
   const hold = () => page.evaluate(() => {
     const f = window.__fake;
     f.push([0x06, 5, 11, 0xfe]); f.push([0x06, 1, 8, 0xfe]); f.push([0x07, 1, 8, 0xfe]);
-    f.push([0x05, 4, 0xfe]); f.push([0x07, 5, 11, 0xfe]); f.push([0x05, 0, 0xfe]);
+    f.push([0x05, 5, 0xfe]); f.push([0x07, 5, 11, 0xfe]); f.push([0x05, 0, 0xfe]);
   });
   // A roll: the thumb comes up before the key, so the layer never comes on and nothing is reported.
   const roll = () => page.evaluate(() => {
@@ -126,7 +121,6 @@ try {
   await nextPrompt();
   await hold();                       // third prompt: clean
   await page.waitForFunction(() => document.getElementById('app').dataset.screen === 'result');
-  assert.equal(await page.evaluate(() => window.trainer.hid.state.layerMap[4]), 'SYS', 'layer 4 was learned as SYS from the Tab thumb');
   const rec = await page.evaluate(() => window.trainer.state.items['sys:M-ArrowLeft']);
   assert.equal(rec.n, 3);
   assert.deepEqual(rec.win, [0, 0, 1], 'missing hold, then a roll, then right');

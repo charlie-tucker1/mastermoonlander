@@ -1,0 +1,42 @@
+name: Layout
+# Is src/layout.js still the layout as it is in Oryx? Runs once a week, on request, and whenever
+# the layout tables, the comparison tool or the saved copy of the layout change. A failure means
+# the layout was changed in Oryx and the trainer has not followed: see "Keeping the trainer in
+# step with the layout" in the README. A run where Oryx could not be reached, or the layout is no
+# longer public, compares nothing and passes with a warning.
+on:
+  schedule:
+    - cron: '17 6 * * 1'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/layout.yml
+      - tools/oryx.mjs
+      - layout/oryx.json
+      - src/layout.js
+
+permissions:
+  contents: read
+
+jobs:
+  oryx:
+    name: Compare with Oryx
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Fetch the layout as Oryx has it now
+        id: fetch
+        run: |
+          id=$(jq -r '.data.layout.hashId' layout/oryx.json)
+          if node tools/oryx.mjs fetch "$id" --out "$RUNNER_TEMP/oryx.json"; then
+            echo "fetched=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::warning::Oryx could not be reached, or it returned no layout (is the layout still public?). Nothing was compared."
+          fi
+      - name: Compare it with src/layout.js
+        if: steps.fetch.outputs.fetched == 'true'
+        run: node tools/oryx.mjs check --file "$RUNNER_TEMP/oryx.json"

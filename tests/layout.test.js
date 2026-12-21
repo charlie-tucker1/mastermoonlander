@@ -6,7 +6,7 @@ import { spawnSync } from 'node:child_process';
 import { existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
-import { KEYS, BINDINGS, LAYER_HOLD, legendOf } from '../src/layout.js';
+import { KEYS, BINDINGS, LAYERS, BOARD_LAYERS, LAYER_HOLD, legendOf } from '../src/layout.js';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const wallpaper = path.resolve(here, '../layout/wallpapers/make_wallpapers.py');
@@ -59,4 +59,10 @@ test('every upper layer: the same keys are bound, to the same things, held by th
       assert.ok(same(label, mine), `${layer} key ${i}: wallpaper "${label.replace('\n', ' ')}", layout.js "${mine.replace('\n', ' ')}"`);
     }
   }
+});
+
+test('BOARD_LAYERS is the same layers as LAYERS, in the keyboard\'s order, base layer first', () => {
+  assert.deepEqual([...BOARD_LAYERS].sort(), [...LAYERS].sort());
+  assert.equal(new Set(BOARD_LAYERS).size, BOARD_LAYERS.length);
+  assert.equal(BOARD_LAYERS[0], LAYERS[0], 'the keyboard starts on layer 0');
 });

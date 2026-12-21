@@ -5,13 +5,14 @@
 //   2. real answers from Oryx's API (tests/fixtures): ZSA's default Moonlander and Voyager layouts;
 //   3. a round trip: an Oryx file is built FROM src/layout.js by an inverse translator written here
 //      (it shares no table with the tool), `check` must find no difference, and a changed key and a
-//      changed layer hold must be reported, and nothing else.
+//      changed layer hold must be reported, and nothing else;
+//   4. this project's own layout as Oryx returned it (layout/oryx.json): src/layout.js must agree.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
-import { LAYERS, BINDINGS, COMBOS, KEYPAD, LAYER_HOLD, NUM_LOCK_KEY, UNSHIFT, keyName } from '../src/layout.js';
+import { LAYERS, BOARD_LAYERS, BINDINGS, COMBOS, KEYPAD, LAYER_HOLD, NUM_LOCK_KEY, UNSHIFT, keyName } from '../src/layout.js';
 import {
   translateKey, translateAction, readModifiers, specOf, readExport, check, formatCheck, printTables,
   curlCommand, fetchLayout, main, HELP, QUERY, ENDPOINT, GEOMETRY, KEY_COUNT,
@@ -426,12 +427,16 @@ function oryxAction(em, where) {
       return action(need(PLAIN_CODE[UNSHIFT[em.key]] ?? (/\d/.test(UNSHIFT[em.key]) ? 'KC_' + UNSHIFT[em.key] : null), em.key), { modifiers: oryxModifiers([...em.mods, 'Shift'], right) });
     }
     case 'mod': return action(need(MOD_CODE[em.mod], em.mod)[right ? 1 : 0]);
-    case 'layer': return action('MO', { layer: LAYERS.indexOf(em.layer) });
+    case 'layer': {
+      // a layer that is not in the file at all (a test that removes one): the hold is left empty
+      const number = where.order.indexOf(em.layer);
+      return number < 0 ? null : action('MO', { layer: number });
+    }
     case 'mouse': return action(need(MOUSE_CODE[`${em.kind}-${em.dir}`], `mouse ${em.kind}-${em.dir}`));
     case 'special':
       if (em.id === 'capsword') return action('CW_TOGG');
       if (em.id === 'reset') return action('QK_BOOT');
-      if (em.id === 'numlock') return action('TG', { layer: LAYERS.indexOf('NUM'), modifier: null });
+      if (em.id === 'numlock') return action('TG', { layer: where.order.indexOf('NUM'), modifier: null });
       return need(null, '!' + em.id);
     default: return need(null, em.type);
   }
@@ -455,12 +460,15 @@ function comboTrigger(sends) {
   return action(need(NAMED_CODE[name], `the combo output ${sends}`));
 }
 
-/** An Oryx answer that describes exactly what src/layout.js describes. */
-function oryxFileFromLayoutJs() {
-  const layers = LAYERS.map((name, i) => ({
+/**
+ * An Oryx answer that describes exactly what src/layout.js describes. `order` is the order Oryx
+ * keeps the layers in, which is also how a key names a layer: by its number in that order.
+ */
+function oryxFileFromLayoutJs(order = BOARD_LAYERS) {
+  const layers = order.map((name, i) => ({
     title: name[0] + name.slice(1).toLowerCase(), // "Nav" for NAV: titles are compared without regard to case
     position: i,
-    keys: Array.from({ length: KEY_COUNT }, (_, k) => oryxKey(BINDINGS[name]?.[k], { layer: name, key: k, keypad: (KEYPAD[name] ?? []).includes(k) })),
+    keys: Array.from({ length: KEY_COUNT }, (_, k) => oryxKey(BINDINGS[name]?.[k], { layer: name, key: k, keypad: (KEYPAD[name] ?? []).includes(k), order })),
   }));
   const combos = COMBOS.map((c) => ({ keyIndices: c.keys, layerIdx: 0, name: c.id, trigger: comboTrigger(c.sends) }));
   return {
@@ -470,7 +478,7 @@ function oryxFileFromLayoutJs() {
     } },
   };
 }
-const layerOf = (file, name) => file.data.layout.revision.layers.find((l) => l.position === LAYERS.indexOf(name));
+const layerOf = (file, name) => file.data.layout.revision.layers.find((l) => l.title.toLowerCase() === name.toLowerCase());
 
 test('round trip: every entry of BINDINGS survives Oryx and back unchanged', () => {
   let seen = 0;
@@ -479,7 +487,7 @@ test('round trip: every entry of BINDINGS survives Oryx and back unchanged', () 
       const em = BINDINGS[name]?.[k];
       if (em == null) continue;
       const keypad = (KEYPAD[name] ?? []).includes(k);
-      const back = translateKey(oryxKey(em, { layer: name, key: k, keypad }), LAYERS.indexOf(name), LAYERS);
+      const back = translateKey(oryxKey(em, { layer: name, key: k, keypad, order: BOARD_LAYERS }), BOARD_LAYERS.indexOf(name), BOARD_LAYERS);
       if (keypad) {
         assert.equal(back.keypad, true, `${name} key ${k}`);
         delete back.keypad;
@@ -498,7 +506,8 @@ test('round trip: check finds no difference between src/layout.js and a file bui
   assert.deepEqual(result.unmapped, []);
   assert.deepEqual(result.ignored, []);
   assert.equal(result.layersCompared, LAYERS.length);
-  assert.deepEqual(result.pairing.map((p) => p.name), LAYERS, 'layers pair by position even though the file lists them in another order');
+  assert.equal(result.pairedBy, 'title');
+  assert.deepEqual(result.pairing.map((p) => [p.index, p.name]), BOARD_LAYERS.map((name, i) => [i, name]), 'in Oryx\'s order, even though the file lists the layers back to front');
   assert.deepEqual(result.pairing.filter((p) => p.warning), [], 'titles that differ only in case are not a warning');
   assert.match(formatCheck(result), new RegExp(`Result: no differences\\. src/layout\\.js agrees with the Oryx file on ${LAYERS.length} layers of 72 keys\\.`));
 });
@@ -510,8 +519,8 @@ test('round trip: one changed key and one changed layer hold are reported, and n
   layerOf(file, 'NAV').keys[navKey] = tapKey('KC_F13');
   // 2. one layer hold on BASE: the thumb that holds NAV now holds SYM
   const thumb = LAYER_HOLD.NAV;
-  assert.equal(layerOf(file, 'BASE').keys[thumb].hold.layer, LAYERS.indexOf('NAV'));
-  layerOf(file, 'BASE').keys[thumb].hold.layer = LAYERS.indexOf('SYM');
+  assert.equal(layerOf(file, 'BASE').keys[thumb].hold.layer, BOARD_LAYERS.indexOf('NAV'));
+  layerOf(file, 'BASE').keys[thumb].hold.layer = BOARD_LAYERS.indexOf('SYM');
 
   const result = check(file);
   assert.deepEqual(result.unmapped, []);
@@ -533,7 +542,7 @@ test('comparison rules, one at a time', () => {
     edit(file);
     return check(file);
   };
-  const numLayer = LAYERS.indexOf('NUM');
+  const numLayer = BOARD_LAYERS.indexOf('NUM');
 
   // a transparent key equals a key the trainer does not list; and a key that is set where the trainer lists none differs
   const free = Array.from({ length: KEY_COUNT }, (_, k) => k).find((k) => BINDINGS.SYM[k] == null && BINDINGS.BASE[k]?.type === 'key');
@@ -548,13 +557,13 @@ test('comparison rules, one at a time', () => {
 
   // left and right modifiers are the same
   const plainMod = BINDINGS.BASE.findIndex((em) => em?.type === 'mod');
-  r = diffs((f) => { f.data.layout.revision.layers.find((l) => l.position === 0).keys[plainMod] = tapKey(MOD_CODE[BINDINGS.BASE[plainMod].mod][1]); });
+  r = diffs((f) => { layerOf(f, 'BASE').keys[plainMod] = tapKey(MOD_CODE[BINDINGS.BASE[plainMod].mod][1]); });
   assert.deepEqual(r.differences, []);
 
   // TG of NUM is '!numlock'; TG of another layer is not
   assert.deepEqual(BINDINGS.BASE[NUM_LOCK_KEY], { type: 'special', id: 'numlock' });
   r = diffs((f) => { layerOf(f, 'BASE').keys[NUM_LOCK_KEY] = tapKey('TG', { layer: numLayer + 1 }); });
-  assert.deepEqual(r.differences.map((d) => [d.key, d.oryx, d.trainer]), [[NUM_LOCK_KEY, `'!toggle-${LAYERS[numLayer + 1]}'`, "'!numlock'"]]);
+  assert.deepEqual(r.differences.map((d) => [d.key, d.oryx, d.trainer]), [[NUM_LOCK_KEY, `'!toggle-${BOARD_LAYERS[numLayer + 1]}'`, "'!numlock'"]]);
 
   // The lock key on its own layer: the trainer writes it out on NUM; Oryx may leave it transparent
   // over the same key on BASE. Same effect, so a note and not a difference.
@@ -592,20 +601,23 @@ test('comparison rules, one at a time', () => {
   assert.deepEqual(r.unmapped.map((u) => [u.layer, u.key]), [['SYM', free]]);
   assert.match(formatCheck(r), /Unmapped \(1\)[\s\S]*KC_MADE_UP[\s\S]*Result: 0 differences, 1 unmapped\./);
 
-  // a layer title that is not the trainer's name: a warning, not a difference
+  // a layer title that is not the trainer's name: that layer takes the one trainer layer no title
+  // claimed, and its title is a warning, not a difference
   r = diffs((f) => { layerOf(f, 'SYM').title = 'Symbols'; });
+  assert.equal(r.pairedBy, 'both');
   assert.deepEqual(r.differences, []);
-  assert.deepEqual(r.pairing.filter((p) => p.warning).map((p) => [p.index, p.name, p.title]), [[LAYERS.indexOf('SYM'), 'SYM', 'Symbols']]);
+  assert.deepEqual(r.pairing.filter((p) => p.warning).map((p) => [p.index, p.name, p.title]), [[BOARD_LAYERS.indexOf('SYM'), 'SYM', 'Symbols']]);
 
   // one layer more in Oryx, and one layer fewer
   r = diffs((f) => { f.data.layout.revision.layers.push({ title: 'Game', position: LAYERS.length, keys: Array.from({ length: KEY_COUNT }, (_, k) => tapKey(k ? 'KC_TRANSPARENT' : 'KC_W')) }); });
   assert.deepEqual(r.differences.map((d) => [d.kind, d.layerIndex]), [['layer', LAYERS.length]]);
   assert.match(r.differences[0].text, /"Game", 1 key set/);
-  r = diffs((f) => { const ls = f.data.layout.revision.layers; ls.splice(ls.findIndex((l) => l.position === LAYERS.length - 1), 1); });
-  assert.deepEqual(r.differences.map((d) => [d.kind, d.layer]), [['layer', LAYERS.at(-1)]]);
+  r = diffs((f) => { const ls = f.data.layout.revision.layers; ls.splice(ls.findIndex((l) => l.position === BOARD_LAYERS.length - 1), 1); });
+  assert.deepEqual(r.differences.map((d) => [d.kind, d.layer]), [['layer', BOARD_LAYERS.at(-1)]], 'the thumb that holds the missing layer is not a second difference');
+  assert.deepEqual(r.pairing.at(-1), { index: null, name: BOARD_LAYERS.at(-1), title: null, how: null, warning: null });
 
   // layer positions that are not 0, 1, 2, ...: said in a note
-  r = diffs((f) => { layerOf(f, LAYERS.at(-1)).position = LAYERS.length + 3; });
+  r = diffs((f) => { layerOf(f, BOARD_LAYERS.at(-1)).position = BOARD_LAYERS.length + 3; });
   assert.deepEqual(r.differences, []);
   assert.ok(r.notes.some((n) => n.startsWith('The layer positions in the Oryx file are ')), r.notes.join('\n'));
 
@@ -623,7 +635,6 @@ test('combos are compared when the Oryx file has any', () => {
 
   let r = run(() => {});
   assert.deepEqual(r.differences, []);
-  assert.ok(r.notes.some((n) => /Combos were compared.*not verified/.test(n)), 'the result says the combo shape is unverified');
 
   r = run((rev) => { rev.combos[0].trigger = action('KC_F15'); });
   assert.equal(r.differences.length, 1);
@@ -684,6 +695,7 @@ test('print gives BASE and UPPER back in the notation of src/layout.js', () => {
   assert.match(text, /\.\.\.seq\(\d+, \[/);
   // the tables that repeat facts about single keys
   const table = (name) => new Function('return ' + new RegExp(`export const ${name} = (.*);`).exec(text)[1].replace(/\/\*.*?\*\//g, ''))();
+  assert.deepEqual(table('BOARD_LAYERS'), BOARD_LAYERS);
   assert.deepEqual(table('KEYPAD'), KEYPAD);
   assert.deepEqual(table('LAYER_HOLD'), LAYER_HOLD);
   assert.equal(table('NUM_LOCK_KEY'), NUM_LOCK_KEY);
@@ -699,6 +711,98 @@ test('print marks what the notation cannot say', () => {
   const file = oryxFileFromLayoutJs();
   layerOf(file, 'SYM').keys[0] = tapKey('KC_MADE_UP');
   assert.match(printTables(file), /\/\/ 0: Oryx: \{"tap":\{"code":"KC_MADE_UP"\}\} \(unmapped: this tool does not know the code KC_MADE_UP\)/);
+});
+
+test('layers are paired by title, so the order Oryx keeps them in is free', () => {
+  // The same layout with the layers stored in another order. Every key still agrees; the one
+  // difference is the order itself, which the USB link uses.
+  const other = [BOARD_LAYERS[0], ...BOARD_LAYERS.slice(1).reverse()];
+  assert.notDeepEqual(other, BOARD_LAYERS);
+  let r = check(oryxFileFromLayoutJs(other));
+  assert.equal(r.pairedBy, 'title');
+  assert.deepEqual(r.unmapped, []);
+  assert.deepEqual(r.differences.map((d) => d.kind), ['order']);
+  assert.ok(r.differences[0].text.startsWith(`Oryx's order is ${other.join(', ')}; BOARD_LAYERS in src/layout.js is ${BOARD_LAYERS.join(', ')}.`), r.differences[0].text);
+  assert.match(formatCheck(r), /Layers, paired by title \([\s\S]*\n {2}BOARD_LAYERS: Oryx's order is [\s\S]*Result: 1 difference, 0 unmapped\./);
+  assert.equal(r.layersCompared, LAYERS.length);
+  assert.deepEqual(r.pairing.map((p) => [p.index, p.name, p.how]), other.map((name, i) => [i, name, 'title']));
+
+  // One title that is no trainer layer's name does not unpair the others: the layer takes the
+  // one trainer layer left over, with a warning, and the order is still reported.
+  const renamed = oryxFileFromLayoutJs(other);
+  layerOf(renamed, other.at(-1)).title = 'Something else';
+  r = check(renamed);
+  assert.equal(r.pairedBy, 'both');
+  assert.deepEqual(r.differences.map((d) => d.kind), ['order']);
+  assert.deepEqual(r.pairing.filter((p) => p.warning).map((p) => [p.index, p.name, p.how]), [[other.length - 1, other.at(-1), 'order']]);
+  assert.match(formatCheck(r), /Layers, paired by title where[\s\S]*Oryx "Something else" {2}\(left over\)/);
+
+  // A layer the trainer does not have, in the middle of Oryx's list: the layers after it keep
+  // their own keys (no key differs), the new layer is reported, and so is the shifted numbering.
+  const withGame = [...BOARD_LAYERS.slice(0, 2), 'GAME', ...BOARD_LAYERS.slice(2)];
+  r = check(oryxFileFromLayoutJs(withGame));
+  assert.deepEqual(r.unmapped, []);
+  assert.deepEqual(r.differences.map((d) => [d.kind, d.layerIndex]), [['layer', 2], ['order', null]]);
+  assert.match(r.differences[0].text, /Oryx has a layer at position 2 \("Game", 0 keys set\); the trainer has no layer for it/);
+  assert.ok(r.differences[1].text.includes(`${BOARD_LAYERS[1]}, "Game", ${BOARD_LAYERS[2]}`), r.differences[1].text);
+  assert.deepEqual(r.pairing.map((p) => p.name), [...BOARD_LAYERS.slice(0, 2), null, ...BOARD_LAYERS.slice(2)]);
+  assert.equal(r.layersCompared, LAYERS.length);
+
+  // A layer missing from the middle: reported, and the numbering after it has moved.
+  const without = BOARD_LAYERS.filter((_, i) => i !== 2);
+  r = check(oryxFileFromLayoutJs(without));
+  const holdsMissing = LAYER_HOLD[BOARD_LAYERS[2]];
+  assert.deepEqual(r.differences.map((d) => [d.kind, d.layer, d.key]).sort(), [
+    ['key', 'BASE', holdsMissing], ['layer', BOARD_LAYERS[2], null], ['order', 'BOARD_LAYERS', null],
+  ].sort(), 'the thumb that held the missing layer, the layer, and the order');
+
+  // Without usable titles the layers can only be paired by position, in the keyboard's order.
+  const untitled = (order) => { const f = oryxFileFromLayoutJs(order); for (const l of f.data.layout.revision.layers) l.title = 'Layer'; return f; };
+  r = check(untitled(BOARD_LAYERS));
+  assert.equal(r.pairedBy, 'position');
+  assert.deepEqual(r.differences, []);
+  assert.equal(r.pairing.filter((p) => p.warning).length, LAYERS.length, 'every title is a warning');
+  assert.match(formatCheck(r), /Layers, paired by position/);
+  // ... and a file in any other order is then compared layer against the wrong layer
+  r = check(untitled(other));
+  assert.equal(r.pairedBy, 'position');
+  assert.ok(r.differences.length > 20, `${r.differences.length} differences`);
+  assert.ok(!r.differences.some((d) => d.kind === 'order'), 'nothing in such a file says what the order is');
+
+  // Two layers with one title cannot be told apart by title: both are paired by elimination.
+  const twins = oryxFileFromLayoutJs();
+  layerOf(twins, BOARD_LAYERS[3]).title = BOARD_LAYERS[4].toLowerCase();
+  r = check(twins);
+  assert.equal(r.pairedBy, 'both');
+  assert.deepEqual(r.differences, []);
+  assert.deepEqual(r.pairing.filter((p) => p.how === 'order').map((p) => [p.index, p.name]), [[3, BOARD_LAYERS[3]], [4, BOARD_LAYERS[4]]]);
+
+  // print writes UPPER in the order src/layout.js lists the layers, whatever the file's order
+  for (const order of [other, BOARD_LAYERS]) {
+    const names = [...printTables(oryxFileFromLayoutJs(order)).matchAll(/^ {2}(\w+): \{$/gm)].map((m) => m[1]);
+    assert.deepEqual(names, LAYERS.slice(1));
+  }
+});
+
+// ================================================================ 4. this project's own layout
+
+test('layout/oryx.json, the layout as Oryx returned it, agrees with src/layout.js', () => {
+  const file = path.join(here, '..', 'layout', 'oryx.json');
+  let own;
+  try { own = JSON.parse(readFileSync(file, 'utf8')); } catch (e) {
+    assert.fail(`layout/oryx.json could not be read (${e.message}). Fetch it: node tools/oryx.mjs fetch <layout id>`);
+  }
+  const result = check(own);
+  assert.deepEqual(result.unmapped, [], 'every key in the file is one the tool can read');
+  assert.deepEqual(result.differences, [], formatCheck(result));
+  assert.equal(result.pairedBy, 'title');
+  assert.equal(result.layersCompared, LAYERS.length);
+  assert.deepEqual(result.pairing.map((p) => [p.index, p.name]), BOARD_LAYERS.map((name, i) => [i, name]), 'BOARD_LAYERS is the file\'s order');
+  // the file's two combos are the trainer's two: a real answer's combo shape is read as intended
+  const combos = own.data.layout.revision.combos;
+  assert.equal(combos.length, COMBOS.length);
+  for (const c of combos) assert.ok(c.trigger?.tap?.code, 'a combo\'s trigger is a whole key object');
+  assert.match(printTables(own), /The layers in the keyboard's own order[\s\S]*Combos in the Oryx file:/);
 });
 
 // ================================================================ reading files and the command line
@@ -732,7 +836,7 @@ test('command line: --help names the commands and says what is verified and what
   assert.equal(r.code, 0);
   assert.equal(r.out, HELP);
   for (const part of ['fetch <hashId> [--revision latest] [--out layout/oryx.json]', 'check [--file layout/oryx.json]', 'print [--file layout/oryx.json]',
-    'Verified against real answers from Oryx', 'Not verified', 'Combos: no layout with combos has been read', 'leftCtrl', 'never guessed']) {
+    'Verified against real answers from Oryx', 'Not verified', 'Layers pair by title', 'BOARD_LAYERS', 'leftCtrl', 'never guessed']) {
     assert.ok(HELP.includes(part), part);
   }
   assert.equal((await run([])).code, 2, 'no command: the help, and a failing exit code');

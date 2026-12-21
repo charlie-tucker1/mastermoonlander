@@ -16,6 +16,11 @@ One web page, no dependencies, no account, no network. Progress stays in your br
 
 ## Try it
 
+Open <https://charlie-tucker1.github.io/mastermoonlander/> in Chrome or Edge and press
+**Start today's session**. That page is the latest build of this repository.
+
+Or run your own copy:
+
 1. Download or clone this repository: `git clone https://github.com/charlie-tucker1/mastermoonlander`.
 2. Open `dist/trainer.html` in Chrome or Edge (double-click it).
 3. Press **Start today's session**.
@@ -24,7 +29,7 @@ One web page, no dependencies, no account, no network. Progress stays in your br
 |---|---|
 | Chrome, Edge | everything is available; **Fullscreen** adds tab and window shortcuts (the USB link is untested: see [Status](#status-and-limits)) |
 | Firefox | typing, symbols, navigation and numbers work; it has no key lock and no USB link and keeps its own tab shortcuts, so tab and window shortcuts are left out |
-| For the USB keyboard link | serve the page instead: `python3 serve.py`, then <http://localhost:8765/trainer.html> |
+| For the USB keyboard link | use the published page, or serve your copy: `python3 serve.py`, then <http://localhost:8765/trainer.html> |
 
 Use the same address every time: the browser keeps progress per address. **Setup → Export** writes
 your progress to a file and **Import** reads it on another computer.
@@ -155,9 +160,13 @@ Read this before trusting a score.
 - **Without the link, a level does not prove the layer was used.** The page cannot tell the
   navigation layer from the ordinary arrow keys, the numpad layer from the number row, or the J+K
   combo from the Esc key, so those items can be "learned" on the wrong keys.
-- **The layout tables have not been compared with Oryx by tool.** They were written by hand from
-  the layout and are checked against the wallpaper script by a test; `tools/oryx.mjs` exists for
-  the comparison with Oryx itself, but the layout is private there, so it has not been run on it.
+- **The layout tables agree with Oryx, key for key.** [`layout/oryx.json`](layout/oryx.json) is the
+  layout as Oryx's public API returned it (the revision of 16 December 2026). A test fails if
+  `src/layout.js` differs from it on any key of any layer or on a combo, and a weekly job compares
+  the tables with whatever Oryx holds then. The first run of that comparison found one thing the
+  hand-written tables had wrong: the keyboard numbers its layers in Oryx's order, not in the
+  order the trainer lists them. Only the USB link uses those numbers; it now takes them from Oryx
+  (`BOARD_LAYERS`) and, like the rest of the link, is untested on a board.
 - Windows and Linux only. The layout sends Windows shortcuts and the application decks are for
   Windows and Linux; macOS is untested and its shortcuts differ.
 - The slip classes for home-row mods are reasoned from the documented rules of QMK (the open
@@ -179,7 +188,8 @@ is real work, and the tests only catch part of it. Where the layout lives:
 
 | What | Where |
 |---|---|
-| Every key on every layer, the thumb that holds each layer, home-row mods, combos, keypad keys | `src/layout.js` |
+| Every key on every layer, the order the keyboard numbers the layers in, the thumb that holds each layer, home-row mods, combos, keypad keys | `src/layout.js` |
+| The layout as Oryx returned it, which a test compares with the line above | `layout/oryx.json` |
 | The same layout as a cheat sheet and as wallpapers | `layout/README.md`, `layout/wallpapers/make_wallpapers.py` |
 | The decks, by layer name (`NAV`, `SYM`, `NUM`, `SYS`, `MOUSE`), and their descriptions ("Hold Space: ...") | `src/items.js` |
 | Which thumb belongs to which layer when naming a slip; key names in hints | `src/drills/text.js` (`THUMB_LAYER`), `src/drills/edit.js`, `src/diagnose.js` |
@@ -189,12 +199,14 @@ is real work, and the tests only catch part of it. Where the layout lives:
 
 A checklist that matches what a trial adaptation needed:
 
-1. Edit `BASE`, `UPPER` and the small tables (`LAYER_HOLD`, `HRM`, `PLAIN_MODS`, `NAV_MODS`,
-   `COMBOS`, `KEYPAD`) in `src/layout.js`. `node tools/oryx.mjs print` writes `BASE` and `UPPER`
-   from a layout in Oryx, ready to paste.
+1. Save your layout from Oryx over `layout/oryx.json` (`node tools/oryx.mjs fetch <your layout id>`),
+   then edit `LAYERS`, `BOARD_LAYERS`, `BASE`, `UPPER` and the small tables (`LAYER_HOLD`, `HRM`,
+   `PLAIN_MODS`, `NAV_MODS`, `COMBOS`, `KEYPAD`) in `src/layout.js`. `node tools/oryx.mjs print`
+   writes `BASE`, `UPPER` and `BOARD_LAYERS` from that file, ready to paste.
 2. Make the same change in `layout/wallpapers/make_wallpapers.py`.
 3. Run `python3 tools/make_appdecks.py`: the application decks store routes.
-4. Run `npm test`. Failures in `layout.test.js` and `appdecks.test.js` point at real work left.
+4. Run `npm test`. Failures in `layout.test.js`, `appdecks.test.js` and the `layout/oryx.json`
+   test in `oryx.test.js` (your tables against your layout as Oryx has it) point at real work left.
    Failures in `core`, `fixes`, `shared` and `hid` tests, and in `tests/e2e`, are this layout's
    own routes written into the tests ("hold Space, tap Y"): rewrite them for yours.
 5. The tests do not check wording. Search `src/items.js`, `src/diagnose.js` and `src/drills/` for
@@ -209,18 +221,28 @@ node tools/oryx.mjs check                     # one line per key that differs
 node tools/oryx.mjs print                     # the layer tables in src/layout.js notation
 ```
 
+Layers are matched by title, so give each layer in Oryx the name the trainer uses for it
+(`NAV`, `SYM`, ...; capitals do not matter). A layer with any other title takes whichever
+trainer layer no title claimed, in `BOARD_LAYERS` order, and the tool says so.
+
 ## Keeping the trainer in step with the layout
 
-The layout is edited in Oryx; the trainer has to follow. After a change:
+The layout is edited in Oryx; the trainer has to follow. Once a week, and whenever the layout
+tables, the comparison tool or `layout/oryx.json` change, the **Layout** workflow on GitHub
+fetches the layout from Oryx and fails if `src/layout.js` no longer matches it. (If Oryx cannot be
+reached or the layout is no longer public, the run only warns; and GitHub pauses scheduled
+workflows in a repository that has seen no activity for 60 days.) After a change in Oryx:
 
-1. `npm run layout:fetch -- XQbmx` saves the layout as Oryx has it now (this needs the layout to
-   be public in Oryx; while it is private, save the answer a signed-in browser gets from Oryx's
-   `/graphql` as `layout/oryx.json` instead: `node tools/oryx.mjs --help` says how).
+1. `npm run layout:fetch -- XQbmx` saves the layout as Oryx has it now over `layout/oryx.json`
+   (the layout must be public in Oryx; for a private one, save the answer a signed-in browser gets
+   from Oryx's `/graphql` as that file instead: `node tools/oryx.mjs --help` says how).
 2. `npm run layout:check` lists every key where `src/layout.js` no longer matches.
 3. Change those keys in `src/layout.js`, in `layout/wallpapers/make_wallpapers.py` and in the
    cheat sheet `layout/README.md`; then run `python3 tools/make_appdecks.py`.
-4. `npm test` (it fails if the trainer and the wallpaper script disagree), then `node build.mjs`.
-5. Commit the changed files, `src/content/appdecks.js` and the rebuilt `dist/trainer.html` together.
+4. `npm test` (it fails if the trainer disagrees with `layout/oryx.json` or with the wallpaper
+   script), then `node build.mjs`.
+5. Commit the changed files, `layout/oryx.json`, `src/content/appdecks.js` and the rebuilt
+   `dist/trainer.html` together.
 
 ## Development
 

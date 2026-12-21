@@ -27,12 +27,8 @@ export function createApp(root) {
   let hudState = {};
 
   const hid = createHidLink({
-    layerMap: state.settings.layerMap ?? {},
     onStatus: () => { if (screen === 'setup' || screen === 'home') render(); },
-    onEvent: (ev) => {
-      if (ev.kind === 'layermap') { state.settings.layerMap = ev.map; store.save(state); return; }
-      input.inject(ev);
-    },
+    onEvent: (ev) => input.inject(ev),
   });
 
   const input = createInput(onInput);
@@ -334,7 +330,7 @@ export function createApp(root) {
     setupLog = (ev) => {
       let line = null;
       if (ev.type === 'key') line = `${ev.phase === 'down' ? 'down' : 'up  '}  key=${JSON.stringify(ev.key)} code=${ev.code} mods=${ev.mods}${ev.repeat ? ' repeat' : ''}${ev.sig ? '  →  ' + ev.sig : ''}`;
-      else if (ev.type === 'hid' && ev.kind !== 'layermap') { line = `usb ${ev.kind} ${ev.kind === 'layer' ? ev.layer + ' (' + ev.number + ')' : 'key ' + ev.key + ' ' + (KEYS[ev.key] ? '[' + describeKey(ev.key) + ']' : '')}`; board.show({ layer: hid.state.layer, pressed: hid.state.pressed }); }
+      else if (ev.type === 'hid') { line = `usb ${ev.kind} ${ev.kind === 'layer' ? ev.layer + ' (' + ev.number + ')' : 'key ' + ev.key + ' ' + (KEYS[ev.key] ? '[' + describeKey(ev.key) + ']' : '')}`; board.show({ layer: hid.state.layer, pressed: hid.state.pressed }); }
       else if (ev.type === 'wheel') line = `wheel dx=${ev.dx} dy=${ev.dy}`;
       else if (ev.type === 'pointer' && ev.kind !== 'move') line = `mouse ${ev.kind} button=${ev.button}`;
       else if (ev.type === 'focus') line = ev.on ? 'page focused' : 'page lost focus (the OS or browser took that key)';

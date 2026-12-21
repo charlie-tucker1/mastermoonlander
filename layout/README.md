@@ -1,9 +1,9 @@
 # Moonlander layout: "quant driver" (built Dec 16, 2026)
 
 This is the layout the trainer in this repository teaches. It is built in Oryx, ZSA's web configurator, as
-layout `XQbmx` (<https://configure.zsa.io/moonlander/layouts/XQbmx/latest/0>). That layout is private in Oryx
-at the time of writing, so the link opens only for its owner; everything about the layout is on this page and
-in [`../src/layout.js`](../src/layout.js).
+layout `XQbmx` (<https://configure.zsa.io/moonlander/layouts/XQbmx/latest/0>). The layout is public in Oryx,
+so the link opens for anyone. [`oryx.json`](oryx.json) is the same layout as Oryx's public API returned it, and
+a test fails if [`../src/layout.js`](../src/layout.js) differs from it on any key.
 
 **State: flashed Dec 16, 2026.** Every timing number below is a starting value, not a measured one. One rule
 stands above the rest: pain outranks speed.
@@ -159,8 +159,6 @@ in Excel lights up the ribbon key tips: press Esc. For Excel's Alt sequences (Al
    Afterwards: SYS + top-right key.
 3. On Fedora, Keymapp and browser flashing need ZSA's udev rules first
    (<https://github.com/zsa/wally/wiki/Linux-install>).
-4. Keymapp (ZSA's desktop app) may not load a private layout in its live layer view. If it does not, "Make
-   layout public" on the Oryx page is one click.
 
 ## 12. Learning order (one new thing per week; stop on pain)
 
