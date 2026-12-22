@@ -2,12 +2,9 @@
 // parsing, the board, route checking, OS-level items), NOT that the real firmware speaks this way.
 //   node build.mjs && node tests/e2e/hid.mjs
 import assert from 'node:assert/strict';
-import { openTrainer, screenName, expected, pressSig, space } from './helpers.mjs';
-import { createRequire } from 'node:module';
-import { PAGE_URL } from './helpers.mjs';
+import { launch, screenName, expected, pressSig, space, PAGE_URL } from './helpers.mjs';
 
-const { chromium } = createRequire(import.meta.url)('playwright');
-const browser = await chromium.launch();
+const browser = await launch();
 const page = await browser.newPage({ viewport: { width: 1400, height: 900 } });
 const errors = [];
 page.on('pageerror', (e) => errors.push(String(e)));

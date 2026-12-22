@@ -14,6 +14,10 @@
 .drill.edit.waiting .edit-view .edit-line { white-space: normal; font-family: var(--sans); color: var(--text); line-height: 1.5; }
 .drill.edit .edit-line { min-height: 1.6em; }
 .drill.edit .edit-field { display: block; width: 100%; height: calc(7 * 1.6em + 1.2rem); border: 0; outline: none; resize: none; background: transparent; overflow: auto; caret-color: var(--warn); }
+.drill.edit .edit-field-wrap { position: relative; overflow: hidden; min-width: 0; align-self: start; }
+/* over the field: same box, font and padding as the field, so a mark lands at its line's end */
+.drill.edit .edit-marks { position: absolute; left: 0; top: 0; pointer-events: none; user-select: none; }
+.drill.edit .edit-marks .m-ghost { visibility: hidden; }
 .drill.edit .edit-pane:focus-within { border-color: var(--mod); }
 .drill.edit .edit-field:disabled { opacity: .5; }
 .drill.edit .edit-field::selection { background: #3a5f9e; color: #fff; }
@@ -23,10 +27,13 @@
 .drill.edit .m-del { background: #5a2330; color: #ffd0d7; text-decoration: line-through; text-decoration-color: var(--bad); }
 .drill.edit .m-move { background: #4a3a1c; color: #ffe2a8; border-radius: 2px; }
 .drill.edit .m-fix { background: #4a3a1c; color: #ffe2a8; text-decoration: underline wavy var(--warn); }
-.drill.edit .m-nl { display: inline-block; width: .7ch; }
+/* a line break inside a marked or selected range: one character wide, in both panes */
+.drill.edit .m-nl { display: inline-block; width: 1.4ch; font-size: .9em; font-weight: 700; line-height: 1; text-align: center; color: #eef4ff; text-decoration: none; }
+.drill.edit .m-nl.m-live { background: #3a5f9e; color: #dbe7ff; border-radius: 0 2px 2px 0; }
 .drill.edit .m-caret { position: relative; display: inline-block; width: 0; height: 1em; vertical-align: text-bottom; }
 .drill.edit .m-caret::before { content: ''; position: absolute; left: -1px; top: -.15em; bottom: -.2em; width: 3px; background: var(--warn); border-radius: 1px; box-shadow: 0 0 6px var(--warn); }
 
 .drill.edit .edit-feedback { min-height: 1.6rem; color: var(--dim); font-size: 1rem; margin-top: .4rem; }
 .drill.edit .edit-feedback.good { color: var(--good); font-family: var(--mono); }
+.drill.edit .edit-feedback.near { color: var(--warn); }
 .drill.edit .edit-note { min-height: 1.4rem; color: var(--dim); font-size: .9rem; line-height: 1.45; }

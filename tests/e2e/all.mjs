@@ -1,4 +1,5 @@
 // Runs every browser test in turn.   node build.mjs && node tests/e2e/all.mjs
+// In Firefox instead of Chromium:    BROWSER=firefox node tests/e2e/all.mjs   (FIREFOX_PATH=/path/to/firefox if needed)
 import { spawnSync } from 'node:child_process';
 import { readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -23,5 +24,6 @@ for (const s of scripts) {
   console.log(`${ok ? 'ok  ' : 'FAIL'} ${s.padEnd(14)} ${((Date.now() - started) / 1000).toFixed(0)} s`);
   if (!ok) console.log((r.stdout + r.stderr).split('\n').filter((l) => !l.startsWith('    at ')).slice(-14).join('\n'));
 }
-console.log(failed ? `${failed} of ${scripts.length} failed` : `all ${scripts.length} passed`);
+const where = process.env.BROWSER === 'firefox' ? 'Firefox' : 'Chromium';
+console.log(failed ? `${failed} of ${scripts.length} failed in ${where}` : `all ${scripts.length} passed in ${where}`);
 process.exit(failed ? 1 : 0);

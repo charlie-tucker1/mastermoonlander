@@ -150,10 +150,18 @@ browser to open the device.
 
 Read this before trusting a score.
 
-- **It is new (December 2026) and, at the time of writing, has not been used on the physical
-  keyboard.** The checks so far are logic tests, three simulated learners and nine scripted
-  browser sessions, all in headless Chromium. What the table above says about Firefox and Edge
+- **It is new (December 2026) and has had little use on the physical keyboard yet.** The checks
+  are logic tests, three simulated learners and nine scripted browser sessions, which run in
+  headless Chromium and in stock Firefox (on every push). What the table above says about Edge
   comes from documentation, not from a run.
+- **The first real session found what the scripted ones could not:** in the text-editing drill,
+  Firefox draws nothing for a selected line break, so "select lines 2 to 3 with the line break
+  after line 3" looked finished one character early. The drill now marks selected line breaks
+  itself and says in words what a near miss lacks. After that, each drill was driven in real
+  Firefox and Chromium by independent AI reviewers, and the model of how the cursor moves in a
+  text field was rebuilt from about 150,000 measured key presses per browser
+  (`tests/fixtures/caret-moves.json`); a browser test plays the drill's own best routes and
+  requires each to finish its goal in exactly the presses it claims.
 - **The keyboard link has never met a real board.** It is written from ZSA's firmware source
   ([`research/03-oryx-webhid-protocol.md`](research/03-oryx-webhid-protocol.md)) and tested against
   a stand-in device.
@@ -253,6 +261,8 @@ npm test             # logic tests, including three simulated learners over five
 node build.mjs       # writes dist/trainer.html (commit it: it is what people open)
 npm run e2e          # nine scripted sessions in headless Chromium; needs Playwright:
                      #   npm install --no-save playwright && npx playwright install chromium
+BROWSER=firefox npm run e2e   # the same nine in the Firefox installed on the machine
+                     #   (FIREFOX_PATH=/path/to/firefox if Playwright does not find it)
 ```
 
 ```

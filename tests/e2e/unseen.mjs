@@ -1,7 +1,7 @@
 // A key the browser never delivers must not hang a drill: after a wait the drill offers a way
 // out, and the item is then left out in this browser.   node build.mjs && node tests/e2e/unseen.mjs
 import assert from 'node:assert/strict';
-import { openTrainer, screenName, expected, space } from './helpers.mjs';
+import { openTrainer, screenName, expected, space, BROWSER } from './helpers.mjs';
 
 const { browser, page, errors } = await openTrainer();
 try {
@@ -10,16 +10,32 @@ try {
     const real = window.setTimeout;
     window.setTimeout = (fn, ms, ...rest) => real(fn, ms >= 9000 ? 300 : ms, ...rest);
   });
-  // OS-level items are offered only where the page could see them: fullscreen with key lock.
-  await page.click('text=Setup');
-  await page.click('text=Go fullscreen');
-  await page.waitForFunction(() => window.trainer.ctx.caps().keyboardLock);
-  await page.click('text=Back');
-  await page.evaluate(() => {
+  const startKept = () => page.evaluate(() => {
     const d = window.trainer.decks.find((x) => x.id === 'sys');
     const defs = [d.items.find((i) => i.sig === 'M-1'), d.items.find((i) => i.sig === 'M-2')];
     window.trainer.startBlock({ kind: 'react', tag: 'free', title: 'Kept keys', opts: { defs, mode: 'plain' } });
   });
+  // OS-level items are offered only where the page could see them: fullscreen with key lock.
+  const canLock = await page.evaluate(() => window.trainer.ctx.caps().canLock);
+  assert.equal(canLock, BROWSER !== 'firefox', 'Chromium has the key lock; Firefox does not have that one');
+  if (!canLock) {
+    // A browser without key lock (Firefox): such items are never asked, so none can hang.
+    await startKept();
+    await space(page);
+    await page.waitForFunction(() => document.getElementById('app').dataset.screen === 'result', null, { timeout: 4000 });
+    const none = await page.evaluate(() => ({ unseen: window.trainer.state.settings.unseen ?? {}, m1: window.trainer.state.items['sys:M-1'] ?? null, m2: window.trainer.state.items['sys:M-2'] ?? null }));
+    assert.deepEqual(none, { unseen: {}, m1: null, m2: null }, 'nothing was asked and nothing was recorded');
+    assert.deepEqual(errors, []);
+    console.log('OK (no key lock in this browser: OS-level items are not asked)');
+    process.exitCode = 0;
+    await browser.close();
+    process.exit(0);
+  }
+  await page.click('text=Setup');
+  await page.click('text=Go fullscreen');
+  await page.waitForFunction(() => window.trainer.ctx.caps().keyboardLock);
+  await page.click('text=Back');
+  await startKept();
   await space(page);
   await page.waitForFunction(() => document.querySelector('.drill')?.dataset.expect === 'M-1');
   await page.waitForFunction(() => /Nothing has arrived/.test(document.querySelector('.feedback')?.textContent ?? ''), null, { timeout: 4000 });

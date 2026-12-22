@@ -5,3 +5,9 @@
 These two files are ZSA Technology Labs' own default layouts, exactly as ZSA's public API returned
 them. They are not this project's work and are not covered by this repository's MIT licence. They
 are included unmodified, only as test data for reading Oryx's format, and will be removed on request.
+
+`caret-moves.json` is this project's own measurement (MIT like the rest): where Ctrl+Left and
+Ctrl+Right take the cursor from every position of the editing drill's passages, pressed with real
+key events in the drill's own text field in Firefox 162.0.2 and in Chromium 158, both on Linux,
+on 2026-12-22. `tests/edit.test.js` requires the drill's model of each browser to reproduce every
+entry. A passage added or changed later has no entry until it is measured again.

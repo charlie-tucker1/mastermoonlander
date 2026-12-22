@@ -20,8 +20,12 @@ jobs:
         run: git diff --exit-code -- dist/trainer.html
 
   browser:
-    name: Scripted browser sessions
+    name: Scripted browser sessions (${{ matrix.browser }})
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, firefox]
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
@@ -29,7 +33,17 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - run: npm install --no-save playwright
-      - run: npx playwright install --with-deps chromium
+      # Pinned: the Firefox leg starts the runner's own Firefox through this version's 'moz-firefox' channel.
+      - run: npm install --no-save playwright@1.63.0
+      - name: Chromium, as Playwright ships it
+        if: matrix.browser == 'chromium'
+        run: npx playwright install --with-deps chromium
+      - name: Firefox, as the runner has it installed
+        if: matrix.browser == 'firefox'
+        run: |
+          firefox --version
+          echo "FIREFOX_PATH=$(command -v firefox)" >> "$GITHUB_ENV"
       - run: node build.mjs
       - run: npm run e2e
+        env:
+          BROWSER: ${{ matrix.browser }}

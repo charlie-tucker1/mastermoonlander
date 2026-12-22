@@ -64,6 +64,10 @@ try {
   await startText({ corpus: 'code', minutes: 0.25 }, 'Type code');
   await shot('text-01-intro');
   await space(page);
+  // Code is shown character by character: a coding font must not join != or == into one glyph.
+  await page.waitForFunction(() => document.querySelector('.drill.text')?.dataset.expect);
+  const ligatures = await page.evaluate(() => ['.text-line', '.text-next', '.text-line .ch'].map((sel) => getComputedStyle(document.querySelector('.drill.text ' + sel)).fontVariantLigatures));
+  assert.deepEqual(ligatures, ['none', 'none', 'none'], 'no ligatures in the code lines');
   await page.waitForSelector('.drill.text .ch.cur');
 
   const SYM = await page.evaluate(() => '`<>-|!*/=&~+[]%^{}$\\#():"@;,.?');

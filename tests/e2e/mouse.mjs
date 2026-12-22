@@ -34,7 +34,9 @@ async function play({ slips = {}, shotsAt = {} } = {}) {
     raw = JSON.stringify(e);
     if (e.step === 0) { n++; seen[e.kind]++; }
     if (shotsAt[`${e.kind}${e.step}`] && !shotsAt.done?.[`${e.kind}${e.step}`]) {
-      await page.mouse.move(e.x - 120, e.y - 60, { steps: 4 });
+      // park the pointer for the picture; a row still scrolled out of view has no place on screen
+      // (Firefox refuses a move to a point outside the window)
+      await page.mouse.move(Math.max(5, Math.min(1395, e.x - 120)), Math.max(5, Math.min(895, e.y - 60)), { steps: 4 });
       await shot(shotsAt[`${e.kind}${e.step}`]);
       (shotsAt.done ??= {})[`${e.kind}${e.step}`] = true;
     }

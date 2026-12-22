@@ -6,13 +6,22 @@ import path from 'node:path';
 
 // Playwright may be installed in this folder (npm install --no-save playwright) or machine-wide;
 // createRequire finds either.
-const { chromium } = createRequire(import.meta.url)('playwright');
+const { chromium, firefox } = createRequire(import.meta.url)('playwright');
+
+// The browser: Chromium, or with BROWSER=firefox the Firefox that is installed on the machine
+// (Playwright's 'moz-firefox' channel drives stock Firefox; FIREFOX_PATH names the program when
+// it is not where Playwright looks).
+export const BROWSER = process.env.BROWSER === 'firefox' ? 'firefox' : 'chromium';
+export function launch() {
+  if (BROWSER !== 'firefox') return chromium.launch();
+  return firefox.launch({ channel: 'moz-firefox', ...(process.env.FIREFOX_PATH ? { executablePath: process.env.FIREFOX_PATH } : {}) });
+}
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 export const PAGE_URL = pathToFileURL(path.resolve(here, '../../dist/trainer.html')).href;
 
 export async function openTrainer({ width = 1400, height = 900 } = {}) {
-  const browser = await chromium.launch();
+  const browser = await launch();
   const page = await browser.newPage({ viewport: { width, height } });
   const errors = [];
   page.on('pageerror', (e) => errors.push(String(e)));

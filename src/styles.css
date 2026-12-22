@@ -6,6 +6,10 @@
 }
 * { box-sizing: border-box; }
 html, body { margin: 0; height: 100%; background: var(--bg); color: var(--text); font-family: var(--sans); font-size: 16px; }
+/* This page teaches single characters: != must look like ! and =, never like one joined glyph.
+   Coding fonts (Cascadia Code, JetBrains Mono) join them unless told not to. Form controls do
+   not inherit font settings, so they are named too. */
+html, body, textarea, input, button, pre, code { font-variant-ligatures: none; font-feature-settings: "liga" 0, "calt" 0; }
 #app { min-height: 100%; }
 h1 { font-size: 1.5rem; margin: 0; font-weight: 600; }
 h2 { font-size: 1.1rem; margin: 2rem 0 .75rem; font-weight: 600; color: var(--text); }
